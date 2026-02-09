@@ -1,0 +1,23 @@
+meta {
+  name: Set Default Card
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{domain}}/api/v3/customer/credit-card/{{cardID}}/set-default
+  body: formUrlEncoded
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar("cardID", "card_1M6V9dGnz1g4jLzfq2D8xNHy");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Set saved credit card as default source.
+}

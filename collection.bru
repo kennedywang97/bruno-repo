@@ -1,0 +1,24 @@
+meta {
+  name: Vialocity
+}
+
+headers {
+  Country: {{country}}
+  Locale: {{locale}}
+  Platform-Type: {{platform}}
+  Secret-Key: {{secret_key}}
+}
+
+auth {
+  mode: apikey
+}
+
+auth:apikey {
+  key: Authorization
+  value: Bearer {{user_token}}
+  placement: header
+}
+vars:pre-request {
+  orderUniqueId: 
+  spxNumber: 
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Login User
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/login
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  Authorization: {{secret_key}}
+}
+
+body:form-urlencoded {
+  email: kennedy.wang@yahoo.com
+  password: mautauaja
+  ~phone_number: 6285761844520
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Login to customer account and retrieve viamove_token that will be used as API token.
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Upload Proof
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/payment-request/upload-proof
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  order_payment_id: 1
+  image_proof: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+}
+
+settings {
+  encodeUrl: true
+}

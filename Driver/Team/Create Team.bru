@@ -1,0 +1,31 @@
+meta {
+  name: Create Team
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{domain}}/api/v3/driver/team
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  bank_id: 1
+  bank_account_name: Kennedy
+  bank_account_number: 1234567892
+  team_name: Team A
+  business_name: Viagoo Pte Ltd
+  document_number: 2010202010
+  document_expiry_date: 2025-05-01
+  team_role: owner
+  document_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+}
+
+script:pre-request {
+  bru.setVar('teamId', 2);
+}
+
+settings {
+  encodeUrl: true
+}

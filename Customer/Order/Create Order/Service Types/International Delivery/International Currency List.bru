@@ -1,0 +1,23 @@
+meta {
+  name: International Currency List
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{domain}}/api/all-currency?keyword=SGD
+  body: none
+  auth: inherit
+}
+
+params:query {
+  keyword: SGD
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of all countries for International Delivery.
+}

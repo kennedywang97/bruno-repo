@@ -1,0 +1,23 @@
+meta {
+  name: Notification Source Detail
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/api/v3/user/notification/{{notificationSourceID}}
+  body: formUrlEncoded
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar("notificationSourceID", 686);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get detail of notification source.
+}

@@ -1,0 +1,174 @@
+meta {
+  name: Tracking
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/spx/webhook/tracking
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  tracking_no: SPXSG05520212998A
+  tracking_link: https://uat.spx.sg/track?SPXSG05520212998A
+  order_id: ewq277
+  order_id_link: https://uat.spx.sg/track?ewq277
+  consignment_no: SG254362772776VU
+  status: In Transit
+  status_code: 2001
+  message: Parcel is now at at sorting facility
+  timestamp: 
+  id: 
+  latest_shipping_fee: 
+  latest_chargable_weight: 
+  latest_actual_weight: 
+  latest_chargable_parcel_length: 
+  latest_chargable_parcel_width: 
+  latest_chargable_parcel_height: 
+  estimated_shipping_fee: 
+  edd_max: 
+  edd_min: 
+  user_id: 
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: In Transit
+  
+  request: {
+    url: {{domain}}/api/spx/webhook/tracking
+    method: POST
+    mode: multipartForm
+    body:multipart-form: {
+      tracking_no: {{spxNumber}}
+      tracking_link: https://uat.spx.sg/track?{{spxNumber}}
+      order_id: {{orderUniqueId}}
+      order_id_link: https://uat.spx.sg/track?{{orderUniqueId}}
+      consignment_no: {{spxNumber}}
+      status: In Transit
+      status_code: 2001
+      message: Order is on the way
+      timestamp: 
+      id: 
+      latest_shipping_fee: 
+      latest_chargable_weight: 
+      latest_actual_weight: 
+      latest_chargable_parcel_length: 
+      latest_chargable_parcel_width: 
+      latest_chargable_parcel_height: 
+      estimated_shipping_fee: 
+      edd_max: 
+      edd_min: 
+      user_id: 
+    }
+  }
+  
+  response: {
+    headers: {
+      Date: Mon, 27 Oct 2025 07:01:24 GMT
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Server: cloudflare
+      Vary: Authorization
+      Cache-Control: no-cache, private
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=eJItPN9QPJElfUe6PLzcwhMJhiSjvEAdD2Zr5GxyOO7s6bH%2B4kfpoYIfYFievCJt%2F2z5ITmBIQlwU1ctMn94GUPhGhTQMKgAczS1vN8qf9o%3D"}]}
+      Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+      cf-cache-status: DYNAMIC
+      Content-Encoding: br
+      CF-RAY: 9950526c0851c613-SIN
+      alt-svc: h3=":443"; ma=86400
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status": "success"
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: Lost
+  
+  request: {
+    url: {{domain}}/api/spx/webhook/tracking
+    method: POST
+    mode: multipartForm
+    body:multipart-form: {
+      tracking_no: {{spxNumber}}
+      tracking_link: https://uat.spx.sg/track?{{spxNumber}}
+      order_id: {{orderUniqueId}}
+      order_id_link: https://uat.spx.sg/track?{{orderUniqueId}}
+      consignment_no: {{spxNumber}}
+      status: Lost
+      status_code: 5003
+      message: Order package was lost
+      timestamp: 
+      id: 
+      latest_shipping_fee: 
+      latest_chargable_weight: 
+      latest_actual_weight: 
+      latest_chargable_parcel_length: 
+      latest_chargable_parcel_width: 
+      latest_chargable_parcel_height: 
+      estimated_shipping_fee: 
+      edd_max: 
+      edd_min: 
+      user_id: 
+    }
+  }
+  
+  response: {
+    headers: {
+      Date: Mon, 27 Oct 2025 07:04:23 GMT
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Server: cloudflare
+      Vary: Authorization
+      Cache-Control: no-cache, private
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=O6ZLHZNPbJ4pmAHidL6L6phdtA3N8CrCXTiBm8gPGyGFwWM69Z3GIoM3XPKQ2%2F1xO2Nnl13MAPqZk6Bk1USrOqvmuFx%2FCvCmCdC63bqDusI%3D"}]}
+      Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+      cf-cache-status: DYNAMIC
+      Content-Encoding: br
+      CF-RAY: 995056c7ab1170b5-SIN
+      alt-svc: h3=":443"; ma=86400
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status": "success"
+        }
+      '''
+    }
+  }
+}

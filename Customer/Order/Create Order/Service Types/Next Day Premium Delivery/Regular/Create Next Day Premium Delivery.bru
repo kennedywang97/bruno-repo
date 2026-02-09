@@ -1,0 +1,39 @@
+meta {
+  name: Create Next Day Premium Delivery
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/next-day-premium
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  let overwrite = {  
+      "payment_method":"POST_PAID", //Get from Enum PaymentType
+      "stripe_token":null,
+      "card_token":bru.getVar('card_token'),
+  };
+  
+  let body = {
+      ...JSON.parse(bru.getVar('body')),
+      ...overwrite
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create Next Day Premium Order.
+}

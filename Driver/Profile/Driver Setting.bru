@@ -1,0 +1,19 @@
+meta {
+  name: Driver Setting
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{domain}}/api/v3/driver/profile/setting
+  body: formUrlEncoded
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve driver settings.
+}

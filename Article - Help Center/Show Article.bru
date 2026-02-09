@@ -1,0 +1,23 @@
+meta {
+  name: Show Article
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/api/v3/article/{{articleSlug}}
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('articleSlug', 'app-how-do-i-check-the-status-of-my-order-for-next-day-delivery');
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve article detail & content.
+}

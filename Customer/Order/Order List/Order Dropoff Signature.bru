@@ -1,0 +1,23 @@
+meta {
+  name: Order Dropoff Signature
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/dropoff/{{dropoffID}}/signature
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('dropoffID', 190);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve order dropoff's signature name and base64 format image.
+}

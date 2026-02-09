@@ -1,0 +1,24 @@
+meta {
+  name: API Version
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{domain}}/api/v3?app_version=1.18.0&platform=android
+  body: none
+  auth: inherit
+}
+
+params:query {
+  app_version: 1.18.0
+  platform: android
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve latest app mobile version and determine whether user's app needs update.
+}

@@ -1,0 +1,89 @@
+meta {
+  name: Renew Business Document
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{domain}}/api/v3/driver/team/{{teamId}}/renew
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  business_name: Viagoo Pte Ltd
+  document_number: 2010202010
+  document_expiry_date: 2025-05-01
+  document_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+}
+
+script:pre-request {
+  bru.setVar('teamId', 28);
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Renew Business Document
+  
+  request: {
+    url: {{domain}}/api/v3/driver/team/{{teamId}}/renew
+    method: POST
+    mode: multipartForm
+    body:multipart-form: {
+      business_name: Viagoo Pte Ltd
+      document_number: 2010202010
+      document_expiry_date: 2025-05-01
+      document_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+    }
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Date: Tue, 04 Feb 2025 03:33:20 GMT
+      Date: Tue, 04 Feb 2025 03:33:20 GMT
+      Connection: close
+      X-Powered-By: PHP/8.1.17
+      Cache-Control: no-cache, private
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 998
+      X-Clockwork-Id: 1738639999-9196-500998353
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=701.47013664246; desc="Application", db; dur=41.91; desc="Database", timeline-event-0; dur=177.79493331909; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221738639999-9196-500998353%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%22eca062dd%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Tue, 04 Feb 2025 03:34:20 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Team successfully updated!",
+            "data": {
+                "id": 1,
+                "name": "New Team Name",
+                "status": "EXPIRED",
+                "business": {
+                    "name": "Viagoo Pte Ltd",
+                    "document_number": "2010202010",
+                    "document_file_path": "http://localhost:8000/storage/team_business_document/1dkR6xDyN9LIYvkli94tuh4WSnkunjF8pMUX3Gv1.png",
+                    "document_expiry_date": "2025-05-01",
+                    "status": "UNDER_REVIEW"
+                }
+            }
+        }
+      '''
+    }
+  }
+}

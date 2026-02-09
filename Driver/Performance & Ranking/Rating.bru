@@ -1,0 +1,19 @@
+meta {
+  name: Rating
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/v3/driver/rating
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of driver's rating that are given by customers.
+}

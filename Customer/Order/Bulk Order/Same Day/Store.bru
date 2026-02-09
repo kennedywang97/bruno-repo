@@ -1,0 +1,157 @@
+meta {
+  name: Store
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/customer/bulk-order/same-day
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var date = moment().add(1, "days").format(("YYYY-MM-DD"));
+  
+  let body = {
+      "delivery_type": "SAME_DAY_DELIVERY",
+      "country_id":1,
+  
+      "orders":[
+          {
+              "pickup_time": date + "T16:00+08:00",
+              "delivery_time": date + "T20:00:00+08:00", 
+              "good_type_id":4,
+              //"good_size_id":1,
+              "time_slot_id":1,
+  
+              "pickup_position":{
+                  "lng":103.8484398,
+                  "lat":1.3695300
+              },
+              "pickup_loc":"Test Pckup Loc",
+              "sender_name":"Sender Name",
+              "sender_instr":"Do This",
+              "sender_contact_no":"0857613214",
+              "sender_country":"ID",
+              "sender_city":"Batam",
+              "sender_postal_code":"25612",
+              "sender_address":"Sender Address",
+              "sender_add_address":"Sender Add Address",
+              "sender_unit":"1",
+  
+              "dropoff_position":{
+                  "lng":103.8168021,
+                  "lat":1.2554523
+              },
+              "dropoff_loc":"Test Dropoff Loc",
+              "receiver_name":"Receiver Name",
+              "receiver_instr":"Do That",
+              "receiver_contact_no":"0857613213",
+              "receiver_country":"ID",
+              "receiver_city":"Batam",
+              "receiver_postal_code":"25613",
+              "receiver_address":"Receiver Address",
+              "receiver_add_address":"Receiver Add Address",
+              "receiver_unit":"2",
+              "packages":[
+                  {
+                      "sequence":1,
+                      "weight":1,
+                      "width":5,
+                      "length":5,
+                      "height":5,
+                      "quantity":1,
+                      "ship_value":0
+                  }
+              ],
+  
+              "addon_requests":[
+                  {
+                      "id":14
+                  }
+              ],
+  
+              "total_price":8
+          },
+          {
+              "pickup_time": date + "T14:00+08:00",
+              "delivery_time": date + "T18:00:00+08:00", 
+              "good_type_id":4,
+              //"good_size_id":1,
+              "time_slot_id":1,
+  
+              "pickup_position":{
+                  "lng":103.8484398,
+                  "lat":1.3695300
+              },
+              "pickup_loc":"Test Pckup Loc",
+              "sender_name":"Sender Name",
+              "sender_instr":"Do This",
+              "sender_contact_no":"0857613214",
+              "sender_country":"ID",
+              "sender_city":"Batam",
+              "sender_postal_code":"25612",
+              "sender_address":"Sender Address",
+              "sender_add_address":"Sender Add Address",
+              "sender_unit":"1",
+              
+              "dropoff_position":{    
+                  "lng":103.8168021,
+                  "lat":1.2554523
+              },
+              "dropoff_loc":"Test Dropoff Loc",
+              "receiver_name":"Receiver Name",
+              "receiver_instr":"Do That",
+              "receiver_contact_no":"0857613213",
+              "receiver_country":"ID",
+              "receiver_city":"Batam",
+              "receiver_postal_code":"25613",
+              "receiver_address":"Receiver Address",
+              "receiver_add_address":"Receiver Add Address",
+              "receiver_unit":"2", 
+  
+              "packages":[
+                  {
+                      "sequence":1,
+                      "weight":1,
+                      "width":5,
+                      "length":5,
+                      "height":5,
+                      "quantity":1,
+                      "ship_value":5
+                  }
+              ],
+  
+              "addon_requests":[
+                  {
+                      "id":14
+                  }
+              ],
+  
+              "total_price":8
+          }
+      ],
+  
+      "currency_id":1,
+      "payment_method":"POST_PAID",
+      "stripe_token":null,
+      "card_token":"card_1J3cvOGnz1g4jLzfmnStLd9h"
+  };
+  
+  body = JSON.stringify(body);
+  bru.setEnvVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create Same Day Delivery in Bulks and create payment for all the orders.
+}

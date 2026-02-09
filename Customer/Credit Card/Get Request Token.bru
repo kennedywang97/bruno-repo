@@ -1,0 +1,26 @@
+meta {
+  name: Get Request Token
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{domain}}/api/v3/customer/credit-card/request-token
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  card_number: 4242424242424242
+  exp_month: 10
+  cvc: 314
+  exp_year: 2025
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create stripe token for inputted credit card.
+}

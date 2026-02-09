@@ -1,0 +1,25 @@
+meta {
+  name: Register
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{domain}}/api/v3/customer/register
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  company_name: 
+  country_id: 1
+  profile_picture: @file()
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Register New Vialocity User Account
+}

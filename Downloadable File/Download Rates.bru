@@ -1,0 +1,23 @@
+meta {
+  name: Download Rates
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/download/rates
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar("receiptID","DiBVFWQdlOUes5PdhcPWCS8sscuEW7IQtcPi2EVQKIFuAPzNXX");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Download monthly order invoice.
+}

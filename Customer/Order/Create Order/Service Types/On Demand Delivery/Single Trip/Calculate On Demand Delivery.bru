@@ -1,0 +1,153 @@
+meta {
+  name: Calculate On Demand Delivery
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/on-demand/calculate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  // CHECK COLLECTION FOLDER FOR SCRIPT
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Calculate Order Pricing.
+}
+
+example {
+  name: Calculate On Demand Delivery
+  
+  request: {
+    url: {{domain}}/api/v3/customer/order/on-demand/calculate
+    method: POST
+    mode: json
+    body:json: {
+      {{body}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Date: Fri, 08 Aug 2025 02:33:48 GMT
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Server: cloudflare
+      Vary: Authorization
+      Cache-Control: no-cache, private
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-Ratelimit-Limit: 1000
+      X-Ratelimit-Remaining: 999
+      Cf-Cache-Status: DYNAMIC
+      Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+      Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=zf8plNUJplWrqN06aXfkDCfH4r0wT0podLahoc42FK7rtwTRq9EetOxnLlDLfmbG2AWL9M2jh%2FD%2B9kUdj1euI9XQ6jZ0g%2FH57HBwCJUhsQQ%3D"}]}
+      Content-Encoding: br
+      CF-RAY: 96bb9c68ccdb3d8c-SIN
+      alt-svc: h3=":443"; ma=86400
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Data tarif berhasil diambil!",
+            "data": {
+                "total_price": 29.06,
+                "price_components": [
+                    {
+                        "code": "A001",
+                        "name": "Base Price",
+                        "type": "Addition",
+                        "amount": 13.56,
+                        "visible": true
+                    },
+                    {
+                        "code": "A003",
+                        "name": "Addon Price",
+                        "type": "Addition",
+                        "amount": 15,
+                        "visible": true,
+                        "details": [
+                            {
+                                "id": 7,
+                                "name": "Secured Zone On Demand",
+                                "price": "15.00"
+                            }
+                        ]
+                    },
+                    {
+                        "code": "A004",
+                        "name": "Festive Surcharge",
+                        "type": "Addition",
+                        "amount": 0,
+                        "visible": true
+                    },
+                    {
+                        "code": "D002",
+                        "name": "Promo Code Discount",
+                        "type": "Deduction",
+                        "amount": 0,
+                        "visible": true,
+                        "percentage": 0
+                    },
+                    {
+                        "code": "D003",
+                        "name": "Coupon Discount",
+                        "type": "Deduction",
+                        "amount": 0,
+                        "visible": true
+                    },
+                    {
+                        "code": "A009",
+                        "name": "Platform Fee",
+                        "type": "Addition",
+                        "amount": 0.5,
+                        "visible": true
+                    },
+                    {
+                        "code": "A005",
+                        "name": "Admin Fee",
+                        "type": "Addition",
+                        "amount": 0,
+                        "visible": true
+                    }
+                ],
+                "currency": {
+                    "id": 1,
+                    "code": "SGD",
+                    "name": "Singapore Dollar",
+                    "symbol": "S$",
+                    "decimal_point": 2
+                },
+                "addon_details": [
+                    {
+                        "id": 7,
+                        "name": "Secured Zone On Demand",
+                        "price": "15.00"
+                    }
+                ]
+            }
+        }
+      '''
+    }
+  }
+}

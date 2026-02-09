@@ -1,0 +1,19 @@
+meta {
+  name: Viamove Currency List
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{domain}}/api/v3/currency
+  body: formUrlEncoded
+  auth: none
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of currency from Viamove Country list.
+}

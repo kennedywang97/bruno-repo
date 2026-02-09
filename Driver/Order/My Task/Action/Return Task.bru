@@ -1,0 +1,19 @@
+meta {
+  name: Return Task
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}/return
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Set order status as RETURNED and process driver performance point and wallet transactions.
+}

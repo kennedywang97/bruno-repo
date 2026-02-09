@@ -1,0 +1,42 @@
+meta {
+  name: Nearby
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{domain}}/api/v3/driver/global-task/nearby
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  let param = { 
+      "distance": '50', //Distance in km
+      "start_date": "2023-01-25",
+      "end_date": "2023-04-27",
+      "pickup_zone": null,
+      "dropoff_zone": null,
+      "pickup_postal_area": null,
+      "dropoff_postal_area": null, 
+  };
+  
+  Object.keys(param).forEach(function(key) {  
+      req.getUrl().query.add({key: key, value: param[key]})
+  })
+  req.getUrl().query.add({key: 'position[lat]', value: '1.276000'});
+  req.getUrl().query.add({key: 'position[lng]', value: '103.678000'}); 
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of same day and next day premium orders nearest to driver location (within selected distance).
+}

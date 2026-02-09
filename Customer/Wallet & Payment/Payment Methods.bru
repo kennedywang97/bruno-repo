@@ -1,0 +1,23 @@
+meta {
+  name: Payment Methods
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{domain}}/api/v3/customer/payment-method?currency_id=1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  currency_id: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of customer’s payment method that are saved in system (WALLET, CREDIT CARD, POST PAID)
+}

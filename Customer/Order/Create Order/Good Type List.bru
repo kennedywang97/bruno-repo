@@ -1,0 +1,23 @@
+meta {
+  name: Good Type List
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/good-type?delivery_type=SAME_DAY_DELIVERY
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  delivery_type: SAME_DAY_DELIVERY
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of good type of the order's delivery type.
+}

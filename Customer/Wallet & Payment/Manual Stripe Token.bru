@@ -1,0 +1,30 @@
+meta {
+  name: Manual Stripe Token
+  type: http
+  seq: 11
+}
+
+post {
+  url: https://api.stripe.com/v1/tokens
+  body: formUrlEncoded
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/x-www-form-urlencoded
+}
+
+auth:bearer {
+  token: pk_test_51MGaojJb5WkZGT23JpveM4ZejdwlC2cSPF8oacgJWKlnHhetVnBNL3Br7oQsNOlzAv29fYAk2oqKBmo53mGi8KhC00rWxKmQdd
+}
+
+body:form-urlencoded {
+  card[number]: 4242424242424242
+  card[exp_month]: 4
+  card[exp_year]: 24
+  card[cvc]: 424
+}
+
+settings {
+  encodeUrl: true
+}

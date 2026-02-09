@@ -1,0 +1,85 @@
+meta {
+  name: Get Team
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/driver/team/{{teamId}}
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('teamId', 2);
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Owner Team
+  
+  request: {
+    url: {{domain}}/api/v3/driver/team/{{teamId}}
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Date: Tue, 04 Feb 2025 03:01:57 GMT
+      Date: Tue, 04 Feb 2025 03:01:57 GMT
+      Connection: close
+      X-Powered-By: PHP/8.1.17
+      Cache-Control: no-cache, private
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      X-Clockwork-Id: 1738638116-8943-1738359470
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=1364.7911548615; desc="Application", db; dur=279.91; desc="Database", timeline-event-0; dur=584.66506004333; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221738638116-8943-1738359470%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%225f1a515e%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Tue, 04 Feb 2025 03:02:57 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Team successfully retrieved!",
+            "data": {
+                "id": 1,
+                "name": "Team B",
+                "status": "EXPIRED",
+                "business": {
+                    "name": "Viagoo Pte Ltds",
+                    "document_number": "2010202011",
+                    "document_file_path": "http://localhost:8000/storage/team_business_document/3qZAhF66cERgSUhCnm5dA4oW3JeYMV6hrgkUgS8D.png",
+                    "document_expiry_date": "2025-02-02",
+                    "status": "EXPIRED"
+                },
+                "bank_account": {
+                    "bank": {
+                        "id": 2,
+                        "code": "ANZBSGSXXXX",
+                        "name": "AUSTRALIA AND NEW ZEALAND BANKING GROUP LIMITED"
+                    },
+                    "account_name": "Kennedys",
+                    "account_number": "1234567893"
+                }
+            }
+        }
+      '''
+    }
+  }
+}

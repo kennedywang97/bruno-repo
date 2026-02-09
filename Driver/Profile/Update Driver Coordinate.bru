@@ -1,0 +1,28 @@
+meta {
+  name: Update Driver Coordinate
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{domain}}/api/v3/driver/profile/coordinate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "latitude": "1.0115666",
+      "longitude": "103.616133",
+      "accuracy": "20.1",
+      "app_version": "1.11.0"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update current driver location using GPS.
+}

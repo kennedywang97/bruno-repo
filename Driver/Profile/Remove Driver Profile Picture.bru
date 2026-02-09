@@ -1,0 +1,19 @@
+meta {
+  name: Remove Driver Profile Picture
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{domain}}/api/v3/driver/profile/profile-picture
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Remove driver's profile picture.
+}

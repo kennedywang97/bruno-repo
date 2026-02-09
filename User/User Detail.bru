@@ -1,0 +1,23 @@
+meta {
+  name: User Detail
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/v3/user
+  body: formUrlEncoded
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve user account detail.
+  
+  Determine if user has customer / driver account using “is_customer_” & “is_driver”.
+  
+  If not registered, show customer / driver registration page when user clicks page to customer / driver function module.
+}

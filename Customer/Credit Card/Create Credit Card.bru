@@ -1,0 +1,23 @@
+meta {
+  name: Create Credit Card
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/credit-card
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  stripe_token: tok_1M6V9dGnz1g4jLzf2gk1VcOU
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create new saved credit card information in customer stripe.
+}

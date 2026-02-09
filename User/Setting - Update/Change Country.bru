@@ -1,0 +1,23 @@
+meta {
+  name: Change Country
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{domain}}/api/v3/user/change-country
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  country_id: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Change the country of user's preferred service.
+}

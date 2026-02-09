@@ -1,0 +1,44 @@
+meta {
+  name: Optimize Route
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/address/optimize-route
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+      "locations": [
+          {
+              "key": 1,
+              "lat": 1.2668748,
+              "lng": 103.8192041,
+              "address": "Address 1"
+          },
+          {
+              "key": 2,
+              "lat": 1.2668748,
+              "lng": 103.8192041,
+              "address": "Address 2"
+          },
+          {
+              "key": 3,
+              "lat": 1.2668748,
+              "lng": 103.8192041,
+              "address": "Address 3"
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Optimize coordinate location to ideal delivery route.
+}

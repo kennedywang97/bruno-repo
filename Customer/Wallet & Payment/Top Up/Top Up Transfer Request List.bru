@@ -1,0 +1,26 @@
+meta {
+  name: Top Up Transfer Request List
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{domain}}/api/v3/customer/top-up/transfer-request?paginate_count=10&page=1&start_date=2023-07-12&end_date=2023-07-12
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  paginate_count: 10
+  page: 1
+  start_date: 2023-07-12
+  end_date: 2023-07-12
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of bank transfer request for topup
+}

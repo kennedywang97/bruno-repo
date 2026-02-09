@@ -1,0 +1,23 @@
+meta {
+  name: Get Reasons
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{domain}}/api/v3/driver/task/reason?type=failed_collection
+  body: none
+  auth: inherit
+}
+
+params:query {
+  type: failed_collection
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get array list of cancel, failed, or failed collection reasons.
+}

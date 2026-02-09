@@ -1,0 +1,19 @@
+meta {
+  name: Request Unique Code
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}/request-code
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update order driver request code history log.
+}

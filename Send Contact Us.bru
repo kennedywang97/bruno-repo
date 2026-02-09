@@ -1,0 +1,28 @@
+meta {
+  name: Send Contact Us
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{domain}}/api/v3/contact-us/send-email
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  name: Test
+  telephone: 085711111111
+  email: test@gmail.com
+  subject: Order List Error
+  message: I can't access the order menu.
+  image: @file(/C:/Users/Lenovo/Desktop/Work/1200px-Google_Images_2015_logo.svg.png)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Send email to Viamove Ops Support for feedback / issue.
+}

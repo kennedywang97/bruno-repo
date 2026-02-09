@@ -1,0 +1,28 @@
+meta {
+  name: Update Vehicle Information
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{domain}}/api/v3/driver/profile/vehicle
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {    
+      "vehicle_type_id": 2,
+      "vehicle_description": "TOYOTA",
+      "license_plate": "BP1111FF",
+      "color": "Red"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update driver's vehicle information.
+}

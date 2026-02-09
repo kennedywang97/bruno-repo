@@ -1,0 +1,23 @@
+meta {
+  name: Download Customer Handbook
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/download/customer-handbook
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar("receiptID","DiBVFWQdlOUes5PdhcPWCS8sscuEW7IQtcPi2EVQKIFuAPzNXX");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Download monthly order invoice.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Dropoff Task
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}/dropoff
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: {{driver_token}}
+}
+
+body:multipart-form {
+  order_id: {{orderID}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Change status to DROPOFF at receiver location for order round trip Same Day Delivery.
+}

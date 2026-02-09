@@ -1,0 +1,128 @@
+meta {
+  name: Payout Report Download
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{domain}}/api/v3/driver/team/payout/{{payoutId}}/report
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('payoutId', 13);
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Payout Report Download
+  
+  request: {
+    url: {{domain}}/api/v3/driver/team/payout/{{payoutId}}/report
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Date: Fri, 07 Feb 2025 07:26:41 GMT
+      Date: Fri, 07 Feb 2025 07:26:41 GMT
+      Connection: close
+      X-Powered-By: PHP/8.1.17
+      Cache-Control: no-cache, private
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      X-Clockwork-Id: 1738913200-9652-1608742190
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=573.086977005; desc="Application", db; dur=69.23; desc="Database", timeline-event-0; dur=159.16204452515; desc="Controller"
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "id": 13,
+            "team_id": 1,
+            "team_bank_account_id": 1,
+            "currency_id": 1,
+            "transaction_ref": "TEAM_PAYOUT_2025-02-07",
+            "description": "Processed drivers payout from 2025-02-07 to 2025-02-07",
+            "start_date": "2025-02-07T00:00:00.000000Z",
+            "end_date": "2025-02-07T00:00:00.000000Z",
+            "amount": 778,
+            "created_at": "2025-02-07T04:32:42.000000Z",
+            "updated_at": "2025-02-07T04:32:42.000000Z",
+            "team": {
+                "id": 1,
+                "name": "New Team Name"
+            },
+            "driver_payouts": [
+                {
+                    "id": 939,
+                    "driver_id": 246,
+                    "team_payout_id": 13,
+                    "currency_id": 1,
+                    "amount": -778,
+                    "created_at": "2025-02-07T23:59:25.000000Z",
+                    "transaction_ref": "PAYOUT_2025-02-07",
+                    "transaction_desc": "Successfully processed payout from wallet from 2025-02-07 to 2025-02-07",
+                    "currency": {
+                        "id": 1,
+                        "name": "Singapore Dollar",
+                        "code": "SGD",
+                        "symbol": "S$",
+                        "decimal_point": 2
+                    },
+                    "driver": {
+                        "id": 246,
+                        "first_name": "Kennedy Wang",
+                        "last_name": null,
+                        "email": "kennedy.wangtester@gmail.com",
+                        "phonenumber": "87654321",
+                        "country_code": "65"
+                    },
+                    "payout_details": [
+                        {
+                            "id": 933,
+                            "payout_id": 939,
+                            "currency_id": 1,
+                            "amount": 778,
+                            "created_at": "2025-02-07T02:32:21.000000Z",
+                            "transaction_ref": "DELIV_fdn670",
+                            "transaction_desc": "Successfully delivered order",
+                            "currency": {
+                                "id": 1,
+                                "name": "Singapore Dollar",
+                                "code": "SGD",
+                                "symbol": "S$",
+                                "decimal_point": 2
+                            }
+                        }
+                    ]
+                }
+            ],
+            "currency": {
+                "id": 1,
+                "name": "Singapore Dollar",
+                "code": "SGD",
+                "symbol": "S$",
+                "decimal_point": 2
+            }
+        }
+      '''
+    }
+  }
+}

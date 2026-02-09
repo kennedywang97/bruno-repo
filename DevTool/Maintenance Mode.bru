@@ -1,0 +1,19 @@
+meta {
+  name: Maintenance Mode
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/api/v3/dev/maintenance-mode
+  body: formUrlEncoded
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Simulate maintenance mode response
+}

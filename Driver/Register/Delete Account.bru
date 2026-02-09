@@ -1,0 +1,19 @@
+meta {
+  name: Delete Account
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/driver/delete-account
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Set driver account as BLOCKED.
+}

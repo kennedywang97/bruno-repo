@@ -1,0 +1,301 @@
+meta {
+  name: Calculate Next Day Premium Delivery
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/next-day-premium/calculate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  // CHECK COLLECTION FOLDER FOR SCRIPT
+  let overwrite = {
+      "payment_method": "POST_PAID", //Get from Enum PaymentType
+      "stripe_token": null,
+      "card_token": bru.getVar('card_token'),
+  };
+  
+  let body = {
+      ...JSON.parse(bru.getVar('body')),
+      ...overwrite
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Calculate Order's Pricing.
+}
+
+example {
+  name: Calculate Next Day Premium Delivery
+  
+  request: {
+    url: {{domain}}/api/v3/customer/order/next-day-premium/calculate
+    method: POST
+    mode: json
+    body:json: {
+      {{body}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Date: Fri, 08 Aug 2025 01:53:14 GMT
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Server: cloudflare
+      Vary: Authorization
+      Cache-Control: no-cache, private
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-Ratelimit-Limit: 1000
+      X-Ratelimit-Remaining: 999
+      Cf-Cache-Status: DYNAMIC
+      Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+      Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=RG1Mk7mWYmt9lxDbUOlg%2BXSLy%2BK54g6hjL%2F5mJ%2FVj%2FqlZ804DdKxiKWVBsS5XWiz9IiuytTbyfBFjAvEpzn%2F7VYQMONjeI9tGolctutRBbA%3D"}]}
+      Content-Encoding: br
+      CF-RAY: 96bb60f44fe4fcf6-SIN
+      alt-svc: h3=":443"; ma=86400
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Data tarif berhasil diambil!",
+            "data": {
+                "total_price": 39.94,
+                "base_price": 39.94,
+                "price": 39.94,
+                "price_components": [
+                    {
+                        "code": "A001",
+                        "name": "Base Price",
+                        "type": "Addition",
+                        "amount": 28,
+                        "visible": true
+                    },
+                    {
+                        "code": "A007",
+                        "name": "Distance Price",
+                        "type": "Addition",
+                        "amount": 4.55,
+                        "visible": true,
+                        "distance": 13.16
+                    },
+                    {
+                        "code": "A002",
+                        "name": "Zonal Surcharge",
+                        "type": "Addition",
+                        "amount": 5,
+                        "visible": true
+                    },
+                    {
+                        "code": "A003",
+                        "name": "Addon Price",
+                        "type": "Addition",
+                        "amount": 0,
+                        "visible": true,
+                        "details": []
+                    },
+                    {
+                        "code": "A004",
+                        "name": "Festive Surcharge",
+                        "type": "Addition",
+                        "amount": 0,
+                        "visible": true
+                    },
+                    {
+                        "code": "D002",
+                        "name": "Promo Code Discount",
+                        "type": "Deduction",
+                        "amount": 0,
+                        "visible": true,
+                        "percentage": 0
+                    },
+                    {
+                        "code": "D003",
+                        "name": "Coupon Discount",
+                        "type": "Deduction",
+                        "amount": 0,
+                        "visible": true
+                    },
+                    {
+                        "code": "D004",
+                        "name": "Membership Discount",
+                        "type": "Deduction",
+                        "amount": 0,
+                        "visible": true,
+                        "percentage": 0
+                    },
+                    {
+                        "code": "A008",
+                        "name": "Driver Tip",
+                        "type": "Addition",
+                        "amount": 0,
+                        "visible": true
+                    },
+                    {
+                        "code": "A009",
+                        "name": "Platform Fee",
+                        "type": "Addition",
+                        "amount": 0.5,
+                        "visible": true
+                    },
+                    {
+                        "code": "A005",
+                        "name": "Admin Fee",
+                        "type": "Addition",
+                        "amount": 1.89,
+                        "visible": true
+                    }
+                ],
+                "currency": {
+                    "id": 1,
+                    "code": "SGD",
+                    "name": "Singapore Dollar",
+                    "symbol": "S$",
+                    "decimal_point": 2
+                },
+                "good_size": {
+                    "id": 43,
+                    "name": "Multiple Package",
+                    "length": 0,
+                    "width": 0,
+                    "height": 0,
+                    "desc": "Multiple Package",
+                    "weight": 0,
+                    "dimensions": 0,
+                    "price": 0,
+                    "country_id": 1,
+                    "delivery_type": 6,
+                    "is_others": 1,
+                    "is_multiple": 1,
+                    "state_from": null,
+                    "state_to": null,
+                    "add_price": null,
+                    "created_at": null,
+                    "updated_at": null,
+                    "deleted_at": null
+                },
+                "good_size_name": "Multiple Package",
+                "package_details": [
+                    {
+                        "good_type": {
+                            "id": 5,
+                            "fa_icon": "bookmarks",
+                            "name": "Documents",
+                            "is_mobile": 1,
+                            "country_id": 1,
+                            "created_at": null,
+                            "updated_at": "2021-03-05T04:15:38.000000Z",
+                            "deleted_at": null
+                        },
+                        "good_size": {
+                            "id": 36,
+                            "name": "Small",
+                            "length": 50,
+                            "width": 20,
+                            "height": 20,
+                            "desc": "Small",
+                            "weight": 5,
+                            "dimensions": 90,
+                            "price": 8,
+                            "country_id": 1,
+                            "delivery_type": 6,
+                            "is_others": 0,
+                            "is_multiple": 0,
+                            "state_from": null,
+                            "state_to": null,
+                            "add_price": null,
+                            "created_at": null,
+                            "updated_at": null,
+                            "deleted_at": null
+                        },
+                        "quantity": 2,
+                        "weight": 1
+                    },
+                    {
+                        "good_type": {
+                            "id": 5,
+                            "fa_icon": "bookmarks",
+                            "name": "Documents",
+                            "is_mobile": 1,
+                            "country_id": 1,
+                            "created_at": null,
+                            "updated_at": "2021-03-05T04:15:38.000000Z",
+                            "deleted_at": null
+                        },
+                        "good_size": {
+                            "id": 36,
+                            "name": "Small",
+                            "length": 50,
+                            "width": 20,
+                            "height": 20,
+                            "desc": "Small",
+                            "weight": 5,
+                            "dimensions": 90,
+                            "price": 8,
+                            "country_id": 1,
+                            "delivery_type": 6,
+                            "is_others": 0,
+                            "is_multiple": 0,
+                            "state_from": null,
+                            "state_to": null,
+                            "add_price": null,
+                            "created_at": null,
+                            "updated_at": null,
+                            "deleted_at": null
+                        },
+                        "quantity": 2,
+                        "weight": 1
+                    }
+                ],
+                "dropoffs": [],
+                "addon_details": [],
+                "vehicle_type": {
+                    "id": 3,
+                    "code": "MINIVAN",
+                    "name": "1.7m Van",
+                    "customer_name": "1.7m Van",
+                    "transport_type": "Van",
+                    "level": 2,
+                    "fa_icon": "airport_shuttle",
+                    "icon_path": "assets\\images\\vehicles\\minivan.png",
+                    "length": 160,
+                    "width": 120,
+                    "height": 100,
+                    "weight": 350,
+                    "is_on_demand": true,
+                    "dropoff_limit": 10,
+                    "max_quantity": 999,
+                    "deleted_at": null,
+                    "created_at": null,
+                    "updated_at": "2021-09-27T06:02:04.000000Z"
+                }
+            }
+        }
+      '''
+    }
+  }
+}

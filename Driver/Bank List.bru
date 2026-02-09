@@ -1,0 +1,19 @@
+meta {
+  name: Bank List
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{domain}}/api/v3/driver/bank
+  body: formUrlEncoded
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of banks.
+}

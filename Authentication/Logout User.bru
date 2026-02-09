@@ -1,0 +1,23 @@
+meta {
+  name: Logout User
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/logout
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Authorization: {{viamove_secret_key}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Logout from user account and remove access token.
+}

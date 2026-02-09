@@ -1,0 +1,19 @@
+meta {
+  name: Dropoff Task
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/dropoff/{{orderDropoffID}}/dropoff
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Complete delivery for the current dropoff and enroute the next dropoff.
+}

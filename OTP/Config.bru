@@ -1,0 +1,19 @@
+meta {
+  name: Config
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/v3/otp/config
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve config to determine whether certain action needed OTP verification.
+}

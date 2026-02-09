@@ -1,0 +1,23 @@
+meta {
+  name: Delete Credit Card
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{domain}}/api/v3/customer/credit-card/{{cardID}}
+  body: formUrlEncoded
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar("cardID", "card_1J501OGnz1g4jLzfrhiXbQpw");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Remove customer credit card information from stripe.
+}

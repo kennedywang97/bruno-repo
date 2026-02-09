@@ -1,0 +1,30 @@
+meta {
+  name: Calculate by Cache ID
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/project-based/calculate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "cache_id": "excel-import.3a8d0ffa-60b3-45fc-a3b4-cc0fe840d6a6",
+      "payment_method": "BANK_TRANSFER"
+  }
+}
+
+script:pre-request {
+  // CHECK COLLECTION FOLDER FOR SCRIPT
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Calculate Order Pricing.
+}

@@ -1,0 +1,33 @@
+meta {
+  name: Update Firebase
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{domain}}/api/v3/user/firebase
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  let body = {
+      "firebase_token": "s03mgadfbdsp90azptiop97s9bh7dfn9d8738gmndls", //Current token that is being used by device
+      "platform": "android"
+  }
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update user's firebase token to server.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Unlink Google Account
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{domain}}/api/v3/user/google/unlink
+  body: formUrlEncoded
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Change the country of user's preferred service.
+}

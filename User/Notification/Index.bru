@@ -1,0 +1,26 @@
+meta {
+  name: Index
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/user/notification?paginate_count=10&page=1
+  body: multipartForm
+  auth: inherit
+}
+
+params:query {
+  paginate_count: 10
+  page: 1
+  ~read: 0
+  ~receiver_type: Driver
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrive list of user's notification.
+}

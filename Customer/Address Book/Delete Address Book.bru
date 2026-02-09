@@ -1,0 +1,23 @@
+meta {
+  name: Delete Address Book
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{domain}}/api/v3/customer/address-book/{{addressBookID}}
+  body: json
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar("addressBookID", 386);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Delete address book.
+}

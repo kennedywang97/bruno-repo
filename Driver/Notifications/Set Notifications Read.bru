@@ -1,0 +1,21 @@
+meta {
+  name: Set Notifications Read
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{domain}}/api/v3/driver/set-notifications-read
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  StartFragment
+  
+  Mark all notifications as read status.
+}

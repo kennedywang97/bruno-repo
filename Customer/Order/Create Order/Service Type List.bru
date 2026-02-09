@@ -1,0 +1,19 @@
+meta {
+  name: Service Type List
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/service-type
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of service types that are available for order.
+}

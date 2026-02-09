@@ -1,0 +1,27 @@
+meta {
+  name: Calculate Project Based Delivery
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/project-based/calculate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  // CHECK COLLECTION FOLDER FOR SCRIPT
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Calculate Order Pricing.
+}

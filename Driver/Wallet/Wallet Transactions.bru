@@ -1,0 +1,28 @@
+meta {
+  name: Wallet Transactions
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/driver/wallet/transaction?paginate_count=10&page=1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  paginate_count: 10
+  page: 1
+  ~type[]: ORDER_DELIVERED
+  ~type[]: TOPPED_UP
+  ~start_date: 2021-05-23
+  ~end_date: 2021-10-27
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of driver's wallet transaction from completing delivery, refunds, payout, etc.
+}

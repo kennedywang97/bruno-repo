@@ -1,0 +1,80 @@
+meta {
+  name: Update Team
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{domain}}/api/v3/driver/team/{{teamId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "name": "New Team Name"
+  }
+}
+
+script:pre-request {
+  bru.setVar('teamId', 4);
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Update Team
+  
+  request: {
+    url: {{domain}}/api/v3/driver/team/{{teamId}}
+    method: PUT
+    mode: json
+    body:json: {
+      {
+          "name": "New Team Name"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Date: Tue, 04 Feb 2025 03:08:12 GMT
+      Date: Tue, 04 Feb 2025 03:08:12 GMT
+      Connection: close
+      X-Powered-By: PHP/8.1.17
+      Cache-Control: no-cache, private
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 996
+      X-Clockwork-Id: 1738638492-3764-2102295371
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=828.55701446533; desc="Application", db; dur=148.09; desc="Database", timeline-event-0; dur=298.87104034424; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221738638492-3764-2102295371%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%22f2ec5c11%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Tue, 04 Feb 2025 03:09:12 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Team successfully updated!",
+            "data": {
+                "id": 1,
+                "name": "New Team Name",
+                "status": "EXPIRED"
+            }
+        }
+      '''
+    }
+  }
+}

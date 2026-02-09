@@ -1,0 +1,141 @@
+meta {
+  name: Calculate On Demand Delivery
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/on-demand/calculate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  // CHECK COLLECTION FOLDER FOR SCRIPT
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Calculate Order Pricing.
+}
+
+example {
+  name: Calculate On Demand Delivery
+  
+  request: {
+    url: {{domain}}/api/v3/customer/order/on-demand/calculate
+    method: POST
+    mode: json
+    body:json: {
+      {{body}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Date: Fri, 08 Aug 2025 03:00:10 GMT
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Server: cloudflare
+      Vary: Authorization
+      Cache-Control: no-cache, private
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-Ratelimit-Limit: 1000
+      X-Ratelimit-Remaining: 999
+      Cf-Cache-Status: DYNAMIC
+      Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+      Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=HoQp0JlIUM33Fcnd1waufHf5%2FKK9mzd9KiIhbrgEtbxYw2vrKxu5LCJDaEt9libGHrovut16WJbco2c5OOCtqoiItURQsbvBjxWGxDcheNY%3D"}]}
+      Content-Encoding: br
+      CF-RAY: 96bbc3091b43c8d1-SIN
+      alt-svc: h3=":443"; ma=86400
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Data tarif berhasil diambil!",
+            "data": {
+                "total_price": 17.62,
+                "price_components": [
+                    {
+                        "code": "A001",
+                        "name": "Base Price",
+                        "type": "Addition",
+                        "amount": 15.96,
+                        "visible": true
+                    },
+                    {
+                        "code": "A003",
+                        "name": "Addon Price",
+                        "type": "Addition",
+                        "amount": 0,
+                        "visible": true,
+                        "details": []
+                    },
+                    {
+                        "code": "A004",
+                        "name": "Festive Surcharge",
+                        "type": "Addition",
+                        "amount": 0,
+                        "visible": true
+                    },
+                    {
+                        "code": "D002",
+                        "name": "Promo Code Discount",
+                        "type": "Deduction",
+                        "amount": 0,
+                        "visible": true,
+                        "percentage": 0
+                    },
+                    {
+                        "code": "D003",
+                        "name": "Coupon Discount",
+                        "type": "Deduction",
+                        "amount": 0,
+                        "visible": true
+                    },
+                    {
+                        "code": "A009",
+                        "name": "Platform Fee",
+                        "type": "Addition",
+                        "amount": 0.5,
+                        "visible": true
+                    },
+                    {
+                        "code": "A005",
+                        "name": "Admin Fee",
+                        "type": "Addition",
+                        "amount": 1.16,
+                        "visible": true
+                    }
+                ],
+                "currency": {
+                    "id": 1,
+                    "code": "SGD",
+                    "name": "Singapore Dollar",
+                    "symbol": "S$",
+                    "decimal_point": 2
+                },
+                "addon_details": []
+            }
+        }
+      '''
+    }
+  }
+}

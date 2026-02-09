@@ -1,0 +1,24 @@
+meta {
+  name: Good Size List
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/good-size?delivery_type=SAME_DAY_DELIVERY&group=1
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  delivery_type: SAME_DAY_DELIVERY
+  group: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of good size of the order's delivery type.
+}

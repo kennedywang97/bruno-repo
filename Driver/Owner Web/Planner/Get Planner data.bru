@@ -1,0 +1,19 @@
+meta {
+  name: Get Planner data
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/api/v3/driver/owner/planner
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer 74|LseuvQK4rhfjOFE4OQ0zsGD2wRhZB71G33vK6eL7
+}
+
+settings {
+  encodeUrl: true
+}

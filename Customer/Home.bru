@@ -1,0 +1,19 @@
+meta {
+  name: Home
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{domain}}/api/v3/customer/home
+  body: formUrlEncoded
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Register New Vialocity User Account
+}

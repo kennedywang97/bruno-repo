@@ -1,0 +1,23 @@
+meta {
+  name: Wallet List
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{domain}}/api/v3/customer/wallet?currency_id=1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  currency_id: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of customer's wallet and their amount.
+}

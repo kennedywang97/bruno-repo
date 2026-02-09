@@ -1,0 +1,23 @@
+meta {
+  name: Order Payment Availability
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/payment-availability?service_type_id=10
+  body: none
+  auth: inherit
+}
+
+params:query {
+  service_type_id: 10
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of payment method that are available for the selected service type.
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Rate Order
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/rate
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  rating: 3
+  note: Customer Note
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Rate completed order and create performance point for driver.
+}

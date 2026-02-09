@@ -1,0 +1,41 @@
+meta {
+  name: Create Project Based
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/project-based
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  let overwrite = {  
+      "customer_ref_id": null, //(OPTIONAL) Customer reference number
+      "payment_method":"BANK_TRANSFER", //Get from Enum PaymentType
+      "stripe_token":null,
+      "paynow_token":null,
+      "card_token":bru.getVar('card_token'), 
+  };
+  
+  let body = {
+      ...JSON.parse(bru.getVar('body')),
+      ...overwrite
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create Same Day Delivery with Two Hour, Four Hour, and Eight Hour Service Type.
+}

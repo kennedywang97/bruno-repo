@@ -1,0 +1,42 @@
+meta {
+  name: Update Order
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/update
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "date": "2023-07-13 12:00:00",
+      "delivery_date": "2023-07-13 16:00:00",
+      "req_pickup_date": "2023-07-13 14:00:00",
+      "receiver_contact_no": "+6512341234",
+      "addons": [
+          {
+              "id": 8
+          }
+      ],
+      "packages": [
+          {
+              "length": 1,
+              "width": 2,
+              "height": 3,
+              "weight": 4,
+              "quantity": 1
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Cancel and create refund for the selected order.
+}

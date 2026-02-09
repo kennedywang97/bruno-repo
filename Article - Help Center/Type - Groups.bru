@@ -1,0 +1,23 @@
+meta {
+  name: Type - Groups
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/v3/article/type/{{article_type_id}}/group
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('article_type_id', 2);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve article group list based on the selected article type.
+}

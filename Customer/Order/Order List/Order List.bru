@@ -1,0 +1,34 @@
+meta {
+  name: Order List
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order?paginate_count=5&page=1
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  paginate_count: 5
+  page: 1
+  ~start_date: 2021-08-22
+  ~end_date: 2021-08-22
+  ~status[]: FAILED COLLECTION
+  ~status[]: CANCELLED
+  ~delivery_type[]: INTERNATIONAL_DELIVERY
+  ~delivery_type[]: SAME_DAY_DELIVERY
+}
+
+body:form-urlencoded {
+  : 
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of created orders.
+}

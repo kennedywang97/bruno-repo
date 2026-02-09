@@ -1,0 +1,19 @@
+meta {
+  name: Order Status List
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/status
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of Order Statuses
+}

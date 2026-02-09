@@ -1,0 +1,19 @@
+meta {
+  name: Set Notifications Read
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{domain}}/api/v3/user/notification/read
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Mark all notifications as read status.
+}

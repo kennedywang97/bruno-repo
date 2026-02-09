@@ -1,0 +1,19 @@
+meta {
+  name: Is Compensate Task
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/dropoff/{{orderDropoffID}}/compensate
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Compensate dropoff by $8.
+}

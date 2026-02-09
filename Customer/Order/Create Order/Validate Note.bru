@@ -1,0 +1,24 @@
+meta {
+  name: Validate Note
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/note/validate
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  note: Walk
+  delivery_type: ON_DEMAND_DELIVERY
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Validate Note for Receiver and Sender instruction.
+}

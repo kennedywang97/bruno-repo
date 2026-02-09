@@ -1,0 +1,23 @@
+meta {
+  name: Cancel Order - Check Percentage
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/cancel-refund
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  cancel_bulk: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve order cancellation refund amount & percentage.
+}

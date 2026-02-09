@@ -1,0 +1,25 @@
+meta {
+  name: Addon List
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/addon?service_type_id=1&vehicle_type_id=4
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  service_type_id: 1
+  vehicle_type_id: 4
+  ~country_id: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of addons that are available for the order's service type.
+}

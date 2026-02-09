@@ -1,0 +1,27 @@
+meta {
+  name: Update Bank Account
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{domain}}/api/v3/driver/profile/bank-account
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "bank_account_name": "Kennedy",
+      "bank_account_number": "123124242",
+      "bank_id":2
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update driver's profile information.
+}

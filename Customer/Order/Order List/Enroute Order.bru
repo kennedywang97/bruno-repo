@@ -1,0 +1,19 @@
+meta {
+  name: Enroute Order
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/enroute
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Enable feature to allow customer to change order status to ENROUTE.
+}

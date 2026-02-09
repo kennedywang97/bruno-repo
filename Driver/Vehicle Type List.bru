@@ -1,0 +1,19 @@
+meta {
+  name: Vehicle Type List
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{domain}}/api/v3/driver/vehicle-type
+  body: formUrlEncoded
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of vehicle type selectable to drivers.
+}

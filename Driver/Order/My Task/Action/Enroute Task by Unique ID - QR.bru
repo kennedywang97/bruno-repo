@@ -1,0 +1,23 @@
+meta {
+  name: Enroute Task by Unique ID / QR
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/collect
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  unique_id: qvx705
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Enroute task from sender location. Restricted action based on current date which must be within pickup date.
+}

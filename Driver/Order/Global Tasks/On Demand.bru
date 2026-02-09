@@ -1,0 +1,42 @@
+meta {
+  name: On Demand
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/api/v3/driver/global-task/on-demand
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  let param = {
+      "page": 1,
+      "paginate_count": 10,
+      "start_date": "2022-07-13",
+      "end_date": "2023-09-11", 
+      "pickup_zone": null,
+      "dropoff_zone": null,
+      "pickup_postal_area": null,
+      "dropoff_postal_area": null,
+  };
+  
+  Object.keys(param).forEach(function(key) {  
+      req.getUrl().query.add({key: key, value: param[key]})
+  })
+  req.getUrl().query.add({key: 'position[lat]', value: '1.276000'});
+  req.getUrl().query.add({key: 'position[lng]', value: '103.678000'});
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get On Demand Orders and limit by driver's distance to pickup by 5 km if order is immediate.
+}

@@ -1,0 +1,85 @@
+meta {
+  name: Regular
+  seq: 1
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var date = moment().add(2, 'days').format(("YYYY-MM-DD"));
+  
+  let body = {
+      //SCHEDULE && GOODS
+      "booking_date": date,
+      "good_type_id":6,
+  
+      //SENDER INFORMATION
+      "pickup_position":{
+          "lng":103.6768,
+          "lat":1.2760
+      },
+      "pickup_loc":"Test Pckup Loc",
+      /*"sender_name":"Sender Name",
+      "sender_instr":"Do This",
+      "sender_contact":"0857613214",
+      "sender_country":"Singapore",
+      "sender_country_code":"SG",
+      "sender_city":"Singapore",
+      "sender_postal_code":"751362",
+      "sender_address":"Sender Address",
+      "sender_add_address":"Sender Add Address",
+      "sender_unit":"1",*/
+  
+      
+      "sender_name":"Sender Name",
+      "sender_instr":"Do This",
+      "sender_contact":"0857613214",
+      "sender_country":"Indonesia",
+      "sender_country_code":"ID",
+      "sender_city":"Indonesia",
+      "sender_postal_code":"10110",
+      "sender_address":"Sender Address",
+      "sender_add_address":"Sender Add Address",
+      "sender_unit":"1",
+  
+      //RECEIVER INFORMATION
+      "dropoff_position":{
+          "lng":103.8222,
+          "lat":1.2644
+      },
+      "dropoff_loc":"Test Dropoff Loc",
+      "receiver_name":"Receiver Name",
+      "receiver_instr":"Do That",
+      "receiver_contact":"0857613213",
+      "receiver_country":"Hong Kong",
+      "receiver_country_code":"HK",
+      "receiver_city":"Causeway Bay",
+      "receiver_postal_code":"294257",
+      "receiver_address":"Receiver Address",
+      "receiver_add_address":"Receiver Add Address",
+      "receiver_unit":"2",
+  
+      //PACKAGE & INVOICE
+      "packages":[
+          {
+              "weight":1,
+              "width":15,
+              "length":10,
+              "height":5,
+              "quantity":2,
+              "ship_value": 1
+          }
+      ],
+  
+      //PAYMENT & OTHERS
+      "payment_method":"SAVED_CC", //Get from Enum PaymentType
+      // "promo_code":"PROMOCODEDEVPERCENTAGE",
+      // "coupon_id":null,
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}

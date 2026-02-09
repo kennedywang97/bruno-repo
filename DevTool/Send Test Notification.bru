@@ -1,0 +1,72 @@
+meta {
+  name: Send Test Notification
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/dev/send-notif
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  type: team
+  order_id: 4450
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve latest app mobile version and determine whether user's app needs update.
+}
+
+example {
+  name: Send Test Notification
+  
+  request: {
+    url: {{domain}}/api/v3/dev/send-notif
+    method: POST
+    mode: formUrlEncoded
+    body:form-urlencoded: {
+      type: wallet
+      order_id: 3817
+    }
+  }
+  
+  response: {
+    headers: {
+      Date: Mon, 26 Jun 2023 03:07:21 GMT
+      Content-Type: text/html; charset=UTF-8
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Authorization,Accept-Encoding
+      Cache-Control: no-cache, private
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      CF-Cache-Status: DYNAMIC
+      Report-To: {"endpoints":[{"url":"https:\/\/a.nel.cloudflare.com\/report\/v3?s=IQUTP%2Fnx9blslIrTx2l%2FUN6LpaQeGkSTYjzsJWrUThItzr8rHgj%2B8vVFBYoIOjLIj1MUt2mtNEy9b8M8Mm4Y3nreBWKh%2FKfOZZXR3yrUOWPXJ6Rad4tqTwIBb6zdgnD1nYewBmbMvmv1nw%3D%3D"}],"group":"cf-nel","max_age":604800}
+      NEL: {"success_fraction":0,"report_to":"cf-nel","max_age":604800}
+      Server: cloudflare
+      CF-RAY: 7dd23d52eae93d93-SIN
+      Content-Encoding: br
+      alt-svc: h3=":443"; ma=86400
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: html
+      content: '''
+  
+      '''
+    }
+  }
+}

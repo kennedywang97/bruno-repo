@@ -1,0 +1,29 @@
+meta {
+  name: Import
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/bulk-order/next-day-premium/import
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  import_file: @file(/C:/Users/Lenovo/Desktop/Next Day Premium Order Template.xlsx)
+  country_id: 1
+  promo_code: 
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  StartFragment
+  
+  Import excel file containing next day premium orders and get the pricing results.
+  
+  EndFragmen
+}

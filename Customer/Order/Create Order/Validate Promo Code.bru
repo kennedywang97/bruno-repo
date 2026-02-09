@@ -1,0 +1,30 @@
+meta {
+  name: Validate Promo Code
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/promo-code/validate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "promo_code":"PROMOCODEDEVPERCENTAGE",
+      "good_type_id":1,
+      "good_size_id":1,
+      "service_type_id":1,
+      "time_slot_id":1, 
+      "order_count":1
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Check the validity of promo code and whether it's currently usable for the selected order.
+}

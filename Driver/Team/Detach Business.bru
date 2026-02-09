@@ -1,0 +1,19 @@
+meta {
+  name: Detach Business
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{domain}}/api/v3/driver/team/{{teamId}}/business
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('teamId', 28);
+}
+
+settings {
+  encodeUrl: true
+}

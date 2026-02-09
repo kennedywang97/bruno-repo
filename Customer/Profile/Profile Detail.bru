@@ -1,0 +1,19 @@
+meta {
+  name: Profile Detail
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/customer/profile
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve customer account / profile details.
+}

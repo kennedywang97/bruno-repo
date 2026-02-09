@@ -1,0 +1,19 @@
+meta {
+  name: App Module
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{domain}}/api/v3/app-module
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve latest app mobile version and determine whether user's app needs update.
+}

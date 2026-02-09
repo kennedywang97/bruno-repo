@@ -1,0 +1,23 @@
+meta {
+  name: Notification Detail
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/driver/notification-detail
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  notification_source_id: 2
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get detail of notification source detail.
+}

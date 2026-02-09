@@ -1,0 +1,25 @@
+meta {
+  name: Upload Proof of Failed
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/dropoff/{{orderDropoffID}}/upload-pof
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  image: @file(/C:/Users/Admin/Desktop/Work/test_picture.png)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  StartFragment
+  
+  Upload proof of failed image for current dropoff.
+}

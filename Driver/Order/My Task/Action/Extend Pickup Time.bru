@@ -1,0 +1,19 @@
+meta {
+  name: Extend Pickup Time
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}/extend-pickup
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Extend pickup time for order by 15 minutes.
+}

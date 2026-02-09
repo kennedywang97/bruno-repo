@@ -1,0 +1,58 @@
+meta {
+  name: Single Trip
+  seq: 1
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var date = moment().add(1, 'days').format(("YYYY-MM-DD"));
+  
+  let body = {
+      //SCHEDULE & VEHICLE
+      // "pickup_time": date + "T16:00:00+08:00", //Include to set as scheduled
+      "vehicle_type_id": 1,
+  
+      "pickup_position": {
+          "lng": 103.6768,
+          "lat": 1.2760
+      },
+      "sender_address": "1 DEPOT ROAD DEFENCE SCIENCE & TECHNOLOGY AGENCY (DEPOT ROAD) SINGAPORE 109679",
+      "sender_name": "Sender Name", //Optional in Calculate
+      "sender_contact": "+6580000000", //Optional in Calculate
+      "sender_instr": "Do This",
+      "sender_postal_code": "109679",
+      "sender_unit": "#5",
+  
+      "dropoff_position": {
+          "lng": 103.8222,
+          "lat": 1.2644
+      },
+      "receiver_address": "301 TANAH MERAH COAST ROAD CHANGI AIR BASE (EAST) SINGAPORE 498819",
+      "receiver_name": "Receiver Name 1", //Optional in Calculate
+      "receiver_contact": "+6580000001", //Optional in Calculate
+      "receiver_instr": "Do That 1",
+      "receiver_postal_code": "25613",
+      "receiver_unit": "311",
+  
+      "addon_requests": [
+          /*{
+              "id":8 //Moving Service 1 Driver
+          },*/
+          /*{
+              "id":9 //Moving Service 2 Driver
+          },*/
+      ],
+  
+      //PAYMENT & OTHERS
+      "payment_method": "POST_PAID", //Get from Enum PaymentType
+      "promo_code": null,
+      "coupon_id": null,
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}

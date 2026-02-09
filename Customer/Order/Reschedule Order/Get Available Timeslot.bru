@@ -1,0 +1,25 @@
+meta {
+  name: Get Available Timeslot
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/reschedule/timeslot
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  date: 2023-01-30
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get available timeslots / schedule that are available for delivery on selected date.
+  
+  Note : Validate date in Check Date Availability before retrieving timeslot.
+}

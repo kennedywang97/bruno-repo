@@ -1,0 +1,19 @@
+meta {
+  name: Remove by Order
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}/favorite-sender
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Remove favorite sender based on order postal code and phone number.
+}

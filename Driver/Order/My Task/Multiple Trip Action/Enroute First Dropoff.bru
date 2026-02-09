@@ -1,0 +1,19 @@
+meta {
+  name: Enroute First Dropoff
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/dropoff/{{orderDropoffID}}/collect
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Enroute first dropoff from multi dropoff order.
+}

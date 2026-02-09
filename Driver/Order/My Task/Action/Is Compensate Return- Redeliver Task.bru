@@ -1,0 +1,23 @@
+meta {
+  name: Is Compensate Return/ Redeliver Task
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}/compensate
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  is_compensate: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Compensate dropoff by $8.
+}

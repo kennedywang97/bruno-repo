@@ -1,0 +1,23 @@
+meta {
+  name: Group - Articles
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{domain}}/api/v3/article/group/{{articleGroupID}}
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('articleGroupID', 3);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve article list based on article group.
+}

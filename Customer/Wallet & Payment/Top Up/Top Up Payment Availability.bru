@@ -1,0 +1,23 @@
+meta {
+  name: Top Up Payment Availability
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/v3/customer/top-up/payment-availability?country_id=1
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  country_id: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of payment method available for top ups.
+}

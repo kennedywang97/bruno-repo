@@ -1,0 +1,23 @@
+meta {
+  name: Address Book List
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/customer/address-book?group=1
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  group: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of saved address book that will be used in inserting contact details in dropoff / pickup details.
+}

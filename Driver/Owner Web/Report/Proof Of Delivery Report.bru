@@ -1,0 +1,26 @@
+meta {
+  name: Proof Of Delivery Report
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/driver/owner/report/proof-of-delivery?start_date=2024-06-01&end_date=2025-06-13&export=PDF
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  start_date: 2024-06-01
+  end_date: 2025-06-13
+  export: PDF
+}
+
+headers {
+  Authorization: Bearer {{admin_token}}
+  ~Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}

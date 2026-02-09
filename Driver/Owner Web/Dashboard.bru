@@ -1,0 +1,34 @@
+meta {
+  name: Dashboard
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{domain}}/api/v3/driver/owner/dashboard
+  body: json
+  auth: inherit
+}
+
+script:pre-request {
+  let param = {
+      "page": 1,
+      "paginate_count": 10,
+      "start_date": "2025-05-25",
+      "end_date": "2025-07-27",
+      "zone": null, 
+      "postal_sector": null,  
+  };
+  
+  Object.keys(param).forEach(function(key) {  
+      req.getUrl().query.add({key: key, value: param[key]})
+  })
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of driver's task that has been assigned.
+}

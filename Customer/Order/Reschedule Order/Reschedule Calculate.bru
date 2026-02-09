@@ -1,0 +1,37 @@
+meta {
+  name: Reschedule Calculate
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/reschedule/calculate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var date = moment().add(1, 'days').format(("YYYY-MM-DD"));
+  
+  let body = {
+      "pickup_time": date + "T10:00+08:00",
+      "delivery_time": date + "T18:00:00+08:00",   
+      "time_slot_id":8, 
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Check new pricing for order after reschedule.
+}

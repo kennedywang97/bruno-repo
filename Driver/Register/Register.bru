@@ -1,0 +1,113 @@
+meta {
+  name: Register
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/driver/register
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  vehicle_type_id: 1
+  transport_description: Avanza
+  transport_color: Black
+  license_plate: BP 1121 MX
+  identity_cardf_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+  identity_cardb_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+  photo_with_identity_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+  log_card: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+  bank_id: 1
+  bank_account_name: Kennedy
+  bank_account_number: 1234567892
+  profile_picture: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+  team_name: Team A
+  team_role: owner
+  signature_base64: data:image/png;base64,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
+  ~business_name: Viagoo Pte Ltd
+  ~document_number: 2010202010
+  ~document_expiry_date: 2025-05-01
+  ~document_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+  ~team_id: 2
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Register Driver Account and send OTP for verification.
+}
+
+example {
+  name: New Owner
+  
+  request: {
+    url: {{domain}}/api/v3/driver/register
+    method: POST
+    mode: multipartForm
+    body:multipart-form: {
+      vehicle_type_id: 1
+      transport_description: Avanza
+      transport_color: Black
+      license_plate: BP 1121 MX
+      identity_cardf_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      identity_cardb_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      photo_with_identity_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      log_card: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      bank_id: 1
+      bank_account_name: Kennedy
+      bank_account_number: 1234567892
+      profile_picture: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      team_name: Team A
+      business_name: Viagoo Pte Ltd
+      document_number: 2010202010
+      document_expiry_date: 2025-05-01
+      document_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      team_role: owner
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: New Member Join
+  
+  request: {
+    url: {{domain}}/api/v3/driver/register
+    method: POST
+    mode: multipartForm
+    body:multipart-form: {
+      vehicle_type_id: 1
+      transport_description: Avanza
+      transport_color: Black
+      license_plate: BP 1121 MX
+      identity_cardf_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      identity_cardb_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      photo_with_identity_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      log_card: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      profile_picture: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      team_role: member
+      team_id: 2
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

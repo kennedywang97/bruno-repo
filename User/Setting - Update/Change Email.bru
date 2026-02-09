@@ -1,0 +1,24 @@
+meta {
+  name: Change Email
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/user/change-email
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  email: kennedy.wang@yahoo.com
+  otp_transaction_id: mzVG6K9CTcNEFnL1gpYiZEZ9cO7LayCRaTsPPmoMSWfTPLz9r4
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Change user account'semail using OTP verification.
+}

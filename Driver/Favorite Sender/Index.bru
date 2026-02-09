@@ -1,0 +1,19 @@
+meta {
+  name: Index
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/driver/favorite-sender
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of driver's favorited sender postal code and phone number.
+}

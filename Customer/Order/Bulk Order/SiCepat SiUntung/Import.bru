@@ -1,0 +1,23 @@
+meta {
+  name: Import
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/bulk-order/sicepat-siuntung/import
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  import_file: @file(/C:/Users/Lenovo/Desktop/SiCepat Same Day Template.xlsx)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Import excel file containing sicepat siuntung orders and get the pricing results.
+}

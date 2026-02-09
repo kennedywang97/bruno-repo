@@ -1,0 +1,19 @@
+meta {
+  name: Performance
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/api/v3/driver/performance
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve driver current rating and performance point.
+}

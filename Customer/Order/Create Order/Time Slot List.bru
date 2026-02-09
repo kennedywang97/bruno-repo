@@ -1,0 +1,24 @@
+meta {
+  name: Time Slot List
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{domain}}/api/time-slot/list?country_id=1&delivery_type=SAME_DAY_DELIVERY
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  country_id: 1
+  delivery_type: SAME_DAY_DELIVERY
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of time slot of the order's delivery type.
+}

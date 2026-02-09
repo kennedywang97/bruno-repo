@@ -1,0 +1,24 @@
+meta {
+  name: Latest Histories
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{domain}}/api/v3/driver/owner/task/histories?page=1&paginate_count=1
+  body: json
+  auth: inherit
+}
+
+params:query {
+  page: 1
+  paginate_count: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of driver's task that has been assigned.
+}

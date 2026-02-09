@@ -1,0 +1,19 @@
+meta {
+  name: Order DHL Base64 file
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/dhl-file
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve international delivery's airway bill and invoice file in base64 format.
+}

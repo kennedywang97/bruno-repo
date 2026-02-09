@@ -1,0 +1,24 @@
+meta {
+  name: Terms and Condition
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/terms-and-condition
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~delivery_type: SICEPAT_SAME_DAY_DELIVERY
+  ~service_type_id: 10
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of terms and condition based on service type / delivery type
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Cancel Order
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/cancel
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  cancel_bulk: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Cancel and create refund for the selected order.
+}

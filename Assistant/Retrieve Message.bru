@@ -1,0 +1,25 @@
+meta {
+  name: Retrieve Message
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{domain}}/api/v3/assistant/{{threadId}}/message
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "run_id":"{{runId}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Initiate Chat with Assistant
+}

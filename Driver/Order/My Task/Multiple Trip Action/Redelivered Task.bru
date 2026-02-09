@@ -1,0 +1,19 @@
+meta {
+  name: Redelivered Task
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/dropoff/{{orderDropoffID}}/redeliver
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Set order status as REDELIVERED and process driver performance point and wallet transactions if all dropoff is completed.
+}

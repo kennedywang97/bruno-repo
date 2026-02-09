@@ -1,0 +1,27 @@
+meta {
+  name: Bundle Details
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/v3/driver/global-task/bundle-detail?order_id[]={{orderID}}
+  body: json
+  auth: inherit
+}
+
+params:query {
+  order_id[]: {{orderID}}
+}
+
+body:json {
+   
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve global task bundle details.
+}

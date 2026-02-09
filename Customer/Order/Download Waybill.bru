@@ -1,0 +1,23 @@
+meta {
+  name: Download Waybill
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{domain}}/download/waybills/{{receiptID}}
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar("receiptID","CJ9qRp9wWijoJyKUSBwvmiuvxlrQ3R3YWn04KQYp11o0WQeVIc");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Download order's delivery waybill.
+}

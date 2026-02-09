@@ -1,0 +1,27 @@
+meta {
+  name: Upload Proof of Delivery
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}/upload-pod
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Authorization: {{driver_token}}
+}
+
+body:multipart-form {
+  image: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Upload proof of delivery image.
+}

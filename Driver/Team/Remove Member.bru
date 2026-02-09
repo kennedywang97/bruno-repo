@@ -1,0 +1,25 @@
+meta {
+  name: Remove Member
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{domain}}/api/v3/driver/team/{{teamId}}/member/remove
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "member_id":126
+  }
+}
+
+script:pre-request {
+  bru.setVar('teamId', 1);
+}
+
+settings {
+  encodeUrl: true
+}

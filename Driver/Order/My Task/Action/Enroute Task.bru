@@ -1,0 +1,23 @@
+meta {
+  name: Enroute Task
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}/collect
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  unique_id: abc123
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Enroute task from sender location. Restricted action based on current date which must be within pickup date.
+}

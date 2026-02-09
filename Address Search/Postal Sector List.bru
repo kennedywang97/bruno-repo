@@ -1,0 +1,19 @@
+meta {
+  name: Postal Sector List
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{domain}}/api/v3/address/postal-sector
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of Zone Area List of SG.
+}

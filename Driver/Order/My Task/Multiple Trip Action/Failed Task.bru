@@ -1,0 +1,27 @@
+meta {
+  name: Failed Task
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/dropoff/{{orderDropoffID}}/fail
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  reason: Invalid Address
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Set order as FAILED / FAILED COLLECTION.
+  
+  If order currently under ACCEPTED / not collected, status will be changed to FAILED COLLECTION.
+  
+  Other than that, status will be changed to FAILED and driver has to either RETURN or REDELIVER task.
+}

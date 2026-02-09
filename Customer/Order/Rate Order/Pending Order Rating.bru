@@ -1,0 +1,19 @@
+meta {
+  name: Pending Order Rating
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/pending-rating
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of orders with pending rating.
+}

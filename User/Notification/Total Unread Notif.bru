@@ -1,0 +1,23 @@
+meta {
+  name: Total Unread Notif
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{domain}}/api/v3/user/notification/total-unread?receiver_type=Driver
+  body: multipartForm
+  auth: inherit
+}
+
+params:query {
+  receiver_type: Driver
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get total count of unread notifications.
+}

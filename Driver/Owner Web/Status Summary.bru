@@ -1,0 +1,19 @@
+meta {
+  name: Status Summary
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{domain}}/api/v3/driver/owner/task/status-summary
+  body: json
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of driver's task that has been assigned.
+}

@@ -1,0 +1,98 @@
+meta {
+  name: Calculate Withdrawal
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{domain}}/api/v3/customer/credit-withdrawal/calculate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  { 
+      "amount": 10
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Calculate total price and components that will be charged in top up checkout process.
+}
+
+example {
+  name: Sample
+  
+  request: {
+    url: {{domain}}/api/v3/customer/credit-withdrawal/calculate
+    method: POST
+    mode: json
+    body:json: {
+      { 
+          "amount": 10
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Connection: close
+      X-Powered-By: PHP/8.2.12
+      Cache-Control: no-cache, private
+      Date: Mon, 05 May 2025 02:25:25 GMT
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      X-Clockwork-Id: 1746411925-5372-155403665
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=643.65410804749; desc="Application", db; dur=56.98; desc="Database", timeline-event-0; dur=181.6999912262; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221746411925-5372-155403665%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%22635c5a3d%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Mon, 05 May 2025 02:26:25 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Rate successfully retrieved!",
+            "data": {
+                "total_price": 11,
+                "total_discount": 0,
+                "price_components": [
+                    {
+                        "sequence": 0,
+                        "code": "A001",
+                        "name": "Withdraw Amount",
+                        "symbol": "S$",
+                        "amount": 10,
+                        "type": "Addition",
+                        "visible": 1
+                    },
+                    {
+                        "sequence": 1,
+                        "code": "A002",
+                        "name": "Charge Fee",
+                        "symbol": "S$",
+                        "amount": 1,
+                        "type": "Addition",
+                        "visible": 1
+                    }
+                ]
+            }
+        }
+      '''
+    }
+  }
+}

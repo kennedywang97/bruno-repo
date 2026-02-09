@@ -1,0 +1,46 @@
+meta {
+  name: Create SiCepat SiUntung Delivery
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/sicepat-siuntung
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var pickup_date = moment().add(5, 'days').format(("YYYY-MM-DD"));
+  var delivery_date = moment().add(6, 'days').format(("YYYY-MM-DD"));
+  
+  let overwrite = {  
+      "pickup_time": pickup_date + "T18:00:00+08:00",
+      "delivery_time": delivery_date + "T18:00:00+08:00", 
+  
+      "payment_method":"SAVED_CC", //Get from Enum PaymentType
+      "stripe_token":null,
+      "card_token":bru.getVar('card_token'),
+  };
+  
+  let body = {
+      ...JSON.parse(bru.getVar('body')),
+      ...overwrite
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create SiCepat SIUntung order.
+}

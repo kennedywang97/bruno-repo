@@ -1,0 +1,179 @@
+meta {
+  name: Global Task
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/v3/driver/owner/global-task
+  body: json
+  auth: inherit
+}
+
+body:json {
+   {{body}}
+}
+
+script:pre-request {
+  let param = {
+      "page": '1',
+      "paginate_count": '10',
+      "start_date": "2025-06-11",
+      "end_date": "2025-08-11",
+      // "zone": "WEST",
+      // "postal_sector": "02",
+  };
+  
+  Object.keys(param).forEach(function(key) {  
+      req.getUrl().query.add({key: key, value: param[key]})
+  })
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of Same Day Order Delivery in bundles.
+}
+
+example {
+  name: Same Day
+  
+  request: {
+    url: {{domain}}/api/v3/driver/owner/global-task/same-day
+    method: GET
+    mode: json
+    body:json: {
+       {{body}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Connection: close
+      X-Powered-By: PHP/8.2.12
+      Cache-Control: no-cache, private
+      Date: Thu, 05 Jun 2025 06:48:57 GMT
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 994
+      X-Clockwork-Id: 1749106137-0638-1021395143
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=660.2988243103; desc="Application", db; dur=55.44; desc="Database", timeline-event-0; dur=177.64687538147; desc="Controller"
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Successfully retrieved list of order!",
+            "data": [
+                {
+                    "id": [
+                        4551,
+                        4552
+                    ],
+                    "bundle_count": 2,
+                    "receiver_postal_code": "03",
+                    "sender_postal_code": "02",
+                    "pickup_date": "2025-06-05T04:00:00",
+                    "pickup_limit": "2025-06-05T06:00:00",
+                    "delivery_date": "2025-06-05T08:00:00",
+                    "sender_district": "Marina East Drive",
+                    "receiver_district": "Esplanade",
+                    "total_weight": "24.00",
+                    "avg_dimension": 180,
+                    "package_count": 8,
+                    "weight_unit": "KG",
+                    "dimensions_unit": "CM",
+                    "good_type": "Parcel",
+                    "total_driver_commission": 55.58,
+                    "is_round_trip": false,
+                    "is_car_van": false,
+                    "is_deliv_protect": false,
+                    "is_req_pickup_date": true,
+                    "is_no_bike": false,
+                    "favorite": null,
+                    "is_walk": false,
+                    "is_bike": false,
+                    "is_car": true,
+                    "is_van": true
+                },
+                {
+                    "id": [
+                        4553
+                    ],
+                    "bundle_count": 1,
+                    "receiver_postal_code": "03",
+                    "sender_postal_code": "02",
+                    "pickup_date": "2025-06-05T06:00:00",
+                    "pickup_limit": "2025-06-05T08:00:00",
+                    "delivery_date": "2025-06-05T10:00:00",
+                    "sender_district": "Marina East Drive",
+                    "receiver_district": "Esplanade",
+                    "total_weight": "12.00",
+                    "avg_dimension": 90,
+                    "package_count": 4,
+                    "weight_unit": "KG",
+                    "dimensions_unit": "CM",
+                    "good_type": "Parcel",
+                    "total_driver_commission": 27.79,
+                    "is_round_trip": false,
+                    "is_car_van": false,
+                    "is_deliv_protect": false,
+                    "is_req_pickup_date": true,
+                    "is_no_bike": false,
+                    "favorite": null,
+                    "is_walk": false,
+                    "is_bike": false,
+                    "is_car": true,
+                    "is_van": true
+                }
+            ],
+            "links": {
+                "first": "http://localhost:8000/api/v3/driver/owner/global-task/same-day?page=1&paginate_count=10&start_date=2025-06-05&end_date=2025-06-05",
+                "last": "http://localhost:8000/api/v3/driver/owner/global-task/same-day?page=1&paginate_count=10&start_date=2025-06-05&end_date=2025-06-05",
+                "prev": null,
+                "next": null
+            },
+            "meta": {
+                "current_page": 1,
+                "from": 1,
+                "last_page": 1,
+                "links": [
+                    {
+                        "url": null,
+                        "label": "&laquo; Previous",
+                        "active": false
+                    },
+                    {
+                        "url": "http://localhost:8000/api/v3/driver/owner/global-task/same-day?page=1&paginate_count=10&start_date=2025-06-05&end_date=2025-06-05",
+                        "label": "1",
+                        "active": true
+                    },
+                    {
+                        "url": null,
+                        "label": "Next &raquo;",
+                        "active": false
+                    }
+                ],
+                "path": "http://localhost:8000/api/v3/driver/owner/global-task/same-day",
+                "per_page": 10,
+                "to": 2,
+                "total": 2
+            }
+        }
+      '''
+    }
+  }
+}

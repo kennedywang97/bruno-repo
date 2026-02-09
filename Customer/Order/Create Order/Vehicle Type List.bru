@@ -1,0 +1,23 @@
+meta {
+  name: Vehicle Type List
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/vehicle-type?service_type_id=1
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  service_type_id: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of vehicle types that are available for the order's service type.
+}

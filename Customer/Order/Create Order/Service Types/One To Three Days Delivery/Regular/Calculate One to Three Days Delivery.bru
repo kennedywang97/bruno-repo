@@ -1,0 +1,42 @@
+meta {
+  name: Calculate One to Three Days Delivery
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/one-to-three-days/calculate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  // CHECK COLLECTION FOLDER FOR SCRIPT
+  
+  var moment = require('moment');
+  var date = moment().add(4, 'days').format(("YYYY-MM-DD"));
+  
+  let overwrite = {  
+      "date": date, //Retrieve from selected timeslot  
+  };
+  
+  let body = {
+      ...JSON.parse(bru.getVar('body')),
+      ...overwrite
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Calculate Order's Pricing.
+}

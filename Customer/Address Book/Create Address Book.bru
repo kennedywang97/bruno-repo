@@ -1,0 +1,38 @@
+meta {
+  name: Create Address Book
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/customer/address-book
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "name":"Contact Name",
+      "address":"1 STRAITS BOULEVARD SINGAPORE CHINESE CULTURAL CENTRE SINGAPORE 018906",
+      "contact_no":"+65812345678",
+      "unit":"A1",
+      "postal_code":"18906",
+      "province":null,
+      "city":null,
+      "district":null,
+      "subdistrict":null,
+      "position": {
+          "lat": 1.280,
+          "lng": 103.85
+      },
+      "favorite": true
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create address book.
+}

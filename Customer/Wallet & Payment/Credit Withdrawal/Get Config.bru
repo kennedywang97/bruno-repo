@@ -1,0 +1,66 @@
+meta {
+  name: Get Config
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/api/v3/customer/credit-withdrawal/config
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of customer transactions from order purchase, refund, topups, etc.
+}
+
+example {
+  name: Sample
+  
+  request: {
+    url: {{domain}}/api/v3/customer/credit-withdrawal/config
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Connection: close
+      X-Powered-By: PHP/8.2.12
+      Cache-Control: no-cache, private
+      Date: Mon, 05 May 2025 01:32:54 GMT
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 998
+      X-Clockwork-Id: 1746408773-6040-964524781
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=951.66707038879; desc="Application", db; dur=76.09; desc="Database", timeline-event-0; dur=198.17495346069; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221746408773-6040-964524781%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%22618e31d5%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Mon, 05 May 2025 01:33:54 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Configuration successfully retrieved!",
+            "data": {
+                "credit_withdrawal_fee": "1.00"
+            }
+        }
+      '''
+    }
+  }
+}

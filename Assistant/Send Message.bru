@@ -1,0 +1,26 @@
+meta {
+  name: Send Message
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{domain}}/api/v3/assistant/{{threadId}}/message
+  body: json
+  auth: inherit
+}
+
+body:json {
+  { 
+      "runId": "{{runId}}",
+      "message": "List my orders"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Initiate Chat with Assistant
+}

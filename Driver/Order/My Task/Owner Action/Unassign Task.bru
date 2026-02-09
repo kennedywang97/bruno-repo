@@ -1,0 +1,23 @@
+meta {
+  name: Unassign Task
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}/unassign
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  reason: Text
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Cancel driver delivery and push back to global.
+}

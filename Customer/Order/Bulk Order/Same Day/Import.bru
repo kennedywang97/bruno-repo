@@ -1,0 +1,24 @@
+meta {
+  name: Import
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/bulk-order/same-day/import
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  import_file: @file(/C:/Users/Admin/Downloads/Same Day Order Template (8).xlsx)
+  country_id: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Import excel file containing same day orders and get the pricing results.
+}

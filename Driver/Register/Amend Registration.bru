@@ -1,0 +1,521 @@
+meta {
+  name: Amend Registration
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/driver/registration/amend
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  vehicle_type_id: 1
+  transport_description: Avanzaz
+  transport_color: Blacks
+  license_plate: BP 1121 MS
+  bank_id: 1
+  bank_account_name: Kennedy
+  bank_account_number: 1234567892
+  identity_cardf_file: @file()
+  identity_cardb_file: @file()
+  team_name: Team B
+  business_name: Viagoo Pte Ltds
+  document_number: 2010202011
+  document_expiry_date: 2025-05-02
+  team_role: owner
+  team_id: 2
+  profile_picture: @file()
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Amend driver data after admin set status as REJECTED.
+}
+
+example {
+  name: Owner with Team
+  
+  request: {
+    url: {{domain}}/api/v3/driver/registration/amend
+    method: POST
+    mode: multipartForm
+    body:multipart-form: {
+      vehicle_type_id: 1
+      transport_description: Avanzaz
+      transport_color: Blacks
+      license_plate: BP 1121 MS
+      profile_picture: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      bank_id: 1
+      bank_account_name: Kennedy
+      bank_account_number: 1234567892
+      identity_cardf_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      identity_cardb_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      team_name: Team B
+      business_name: Viagoo Pte Ltds
+      document_number: 2010202011
+      document_expiry_date: 2025-05-02
+      document_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      team_role: owner
+      team_id: 10
+    }
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Date: Tue, 04 Mar 2025 06:51:38 GMT
+      Date: Tue, 04 Mar 2025 06:51:38 GMT
+      Connection: close
+      X-Powered-By: PHP/8.1.17
+      Cache-Control: no-cache, private
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 997
+      X-Clockwork-Id: 1741071096-2784-14689902
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=2150.4459381104; desc="Application", db; dur=157.2; desc="Database", timeline-event-0; dur=1648.0860710144; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221741071096-2784-14689902%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%2290d251fb%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Tue, 04 Mar 2025 06:52:38 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Your account data has been updated. Please wait while we verify your account data.",
+            "data": {
+                "id": 255,
+                "name": "Kennedy Wang",
+                "email": "kennedy.viagoo@gmail.com",
+                "status": "WAIT_APPROVAL",
+                "phone_number": "+6581239855",
+                "phone_country_code": "65",
+                "phone_country_number": "81239855",
+                "profile_pic": "http://localhost:8000/assets/drivers/1741071097_DRIVERS_NCmaKe4yq8rhQQCIOqxgKMD4WPz4HRYseXCP71gM.png",
+                "profile_pic_tmp": null,
+                "transport": {
+                    "vehicle_type": {
+                        "id": 1,
+                        "code": "MOTORCYCLE",
+                        "name": "Motorcycle",
+                        "width": 30,
+                        "length": 40,
+                        "height": 30,
+                        "weight": 8,
+                        "dropoff_limit": 2,
+                        "max_quantity": 1,
+                        "fa_icon": "two_wheeler",
+                        "icon_path": "http://localhost:8000/assets\\images\\vehicles\\motorcycle.png"
+                    },
+                    "transport_description": "Avanzaz",
+                    "license_plate": "BP 1121 MS",
+                    "transport_color": "Blacks"
+                },
+                "team": {
+                    "id": 10,
+                    "name": "Team B",
+                    "role": "OWNER",
+                    "status": "UNDER_REVIEW",
+                    "business_status": "UNDER_REVIEW"
+                },
+                "wallet": {
+                    "amount": 0,
+                    "currency": {
+                        "id": 1,
+                        "code": "SGD",
+                        "name": "Singapore Dollar",
+                        "symbol": "S$",
+                        "decimal_point": 2,
+                        "locale": "zh-SG"
+                    }
+                },
+                "bank_account": {
+                    "bank": null,
+                    "bank_account_number": "",
+                    "bank_account_name": ""
+                },
+                "identity_file": {
+                    "identity_cardf_file": "http://localhost:8000/storage/driver_identity_front/VwsPD9SFmDxzysQRLLcaWsDKhn61mYAQwXeIgC6m.png",
+                    "identity_cardb_file": "http://localhost:8000/storage/driver_identity_back/DQm3213cAMJH4VqH8WkPPKvCNmEFs3sDxy8RFqT1.png",
+                    "photo_with_identity_file": "http://localhost:8000/storage/driver_photo_with_identity/fCQStm3o2CET88JmR4MKN75zsuQNKNy2lA5olR0Z.png",
+                    "log_card": "http://localhost:8000/storage/driver_log_card/AD20ePZ08U3CVi3FPEiMiMLfbCxbZx1NhegCanF3.png"
+                },
+                "performance_point": 18,
+                "active_orders": 0,
+                "is_global_task": true
+            }
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: Owner without Team
+  
+  request: {
+    url: {{domain}}/api/v3/driver/registration/amend
+    method: POST
+    mode: multipartForm
+    body:multipart-form: {
+      vehicle_type_id: 1
+      transport_description: Avanzaz
+      transport_color: Blacks
+      license_plate: BP 1121 MS
+      profile_picture: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      bank_id: 1
+      bank_account_name: Kennedy
+      bank_account_number: 1234567892
+      identity_cardf_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      identity_cardb_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      team_name: Team B
+      business_name: Viagoo Pte Ltds
+      document_number: 2010202011
+      document_expiry_date: 2025-05-02
+      document_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      team_role: owner
+    }
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Date: Tue, 04 Mar 2025 06:39:20 GMT
+      Date: Tue, 04 Mar 2025 06:39:20 GMT
+      Connection: close
+      X-Powered-By: PHP/8.1.17
+      Cache-Control: no-cache, private
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      X-Clockwork-Id: 1741070358-2073-1856472616
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=2232.9788208008; desc="Application", db; dur=208.25; desc="Database", timeline-event-0; dur=1758.8469982147; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221741070358-2073-1856472616%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%2206951ba5%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Tue, 04 Mar 2025 06:40:20 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Your account data has been updated. Please wait while we verify your account data.",
+            "data": {
+                "id": 255,
+                "name": "Kennedy Wang",
+                "email": "kennedy.viagoo@gmail.com",
+                "status": "WAIT_APPROVAL",
+                "phone_number": "+6581239855",
+                "phone_country_code": "65",
+                "phone_country_number": "81239855",
+                "profile_pic": "http://localhost:8000/assets/drivers/1741070359_DRIVERS_ruXvQGNo2WI4mgLtiRPwUNOLHwDVfLHtO8CpROOY.png",
+                "profile_pic_tmp": null,
+                "transport": {
+                    "vehicle_type": {
+                        "id": 1,
+                        "code": "MOTORCYCLE",
+                        "name": "Motorcycle",
+                        "width": 30,
+                        "length": 40,
+                        "height": 30,
+                        "weight": 8,
+                        "dropoff_limit": 2,
+                        "max_quantity": 1,
+                        "fa_icon": "two_wheeler",
+                        "icon_path": "http://localhost:8000/assets\\images\\vehicles\\motorcycle.png"
+                    },
+                    "transport_description": "Avanzaz",
+                    "license_plate": "BP 1121 MS",
+                    "transport_color": "Blacks"
+                },
+                "team": {
+                    "id": 8,
+                    "name": "Team B",
+                    "role": "OWNER",
+                    "status": "UNDER_REVIEW",
+                    "business_status": "UNDER_REVIEW"
+                },
+                "wallet": {
+                    "amount": 0,
+                    "currency": {
+                        "id": 1,
+                        "code": "SGD",
+                        "name": "Singapore Dollar",
+                        "symbol": "S$",
+                        "decimal_point": 2,
+                        "locale": "zh-SG"
+                    }
+                },
+                "bank_account": {
+                    "bank": null,
+                    "bank_account_number": "",
+                    "bank_account_name": ""
+                },
+                "identity_file": {
+                    "identity_cardf_file": "http://localhost:8000/storage/driver_identity_front/VGMXlLqbyDTnERvSLHph9wGzAwaBzMkSfD862meL.png",
+                    "identity_cardb_file": "http://localhost:8000/storage/driver_identity_back/Akcccm9ugOASOO71WL705MgPNCJM6Qiows4NY0TI.png",
+                    "photo_with_identity_file": "http://localhost:8000/storage/driver_photo_with_identity/fCQStm3o2CET88JmR4MKN75zsuQNKNy2lA5olR0Z.png",
+                    "log_card": "http://localhost:8000/storage/driver_log_card/AD20ePZ08U3CVi3FPEiMiMLfbCxbZx1NhegCanF3.png"
+                },
+                "performance_point": 18,
+                "active_orders": 0,
+                "is_global_task": true
+            }
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: Member with Team
+  
+  request: {
+    url: {{domain}}/api/v3/driver/registration/amend
+    method: POST
+    mode: multipartForm
+    body:multipart-form: {
+      vehicle_type_id: 1
+      transport_description: Avanzaz
+      transport_color: Blacks
+      license_plate: BP 1121 MS
+      profile_picture: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      identity_cardf_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      identity_cardb_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      team_role: member
+      team_id: 2
+    }
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Date: Tue, 04 Mar 2025 06:40:41 GMT
+      Date: Tue, 04 Mar 2025 06:40:41 GMT
+      Connection: close
+      X-Powered-By: PHP/8.1.17
+      Cache-Control: no-cache, private
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      X-Clockwork-Id: 1741070439-2786-1275974385
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=2522.7320194244; desc="Application", db; dur=206.47; desc="Database", timeline-event-0; dur=1592.6949977875; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221741070439-2786-1275974385%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%22c097f212%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Tue, 04 Mar 2025 06:41:41 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Your account data has been updated. Please wait while we verify your account data.",
+            "data": {
+                "id": 255,
+                "name": "Kennedy Wang",
+                "email": "kennedy.viagoo@gmail.com",
+                "status": "WAIT_APPROVAL",
+                "phone_number": "+6581239855",
+                "phone_country_code": "65",
+                "phone_country_number": "81239855",
+                "profile_pic": "http://localhost:8000/assets/drivers/1741070440_DRIVERS_Zi75AORakMSNrcKe0krvbgnueqvbSAV6IfQc3tXW.png",
+                "profile_pic_tmp": null,
+                "transport": {
+                    "vehicle_type": {
+                        "id": 1,
+                        "code": "MOTORCYCLE",
+                        "name": "Motorcycle",
+                        "width": 30,
+                        "length": 40,
+                        "height": 30,
+                        "weight": 8,
+                        "dropoff_limit": 2,
+                        "max_quantity": 1,
+                        "fa_icon": "two_wheeler",
+                        "icon_path": "http://localhost:8000/assets\\images\\vehicles\\motorcycle.png"
+                    },
+                    "transport_description": "Avanzaz",
+                    "license_plate": "BP 1121 MS",
+                    "transport_color": "Blacks"
+                },
+                "team": {
+                    "id": 2,
+                    "name": "Team C",
+                    "role": "MEMBER",
+                    "status": "ACTIVE",
+                    "business_status": "ACTIVE"
+                },
+                "wallet": {
+                    "amount": 0,
+                    "currency": {
+                        "id": 1,
+                        "code": "SGD",
+                        "name": "Singapore Dollar",
+                        "symbol": "S$",
+                        "decimal_point": 2,
+                        "locale": "zh-SG"
+                    }
+                },
+                "bank_account": {
+                    "bank": null,
+                    "bank_account_number": "",
+                    "bank_account_name": ""
+                },
+                "identity_file": {
+                    "identity_cardf_file": "http://localhost:8000/storage/driver_identity_front/VlisfjKGmOGswnVfjTyZRbzgKpRYhdrewpzJYBht.png",
+                    "identity_cardb_file": "http://localhost:8000/storage/driver_identity_back/Wmeh2Pg0Uk5cZa633R4cDSE2csEHfQ8QXneekglW.png",
+                    "photo_with_identity_file": "http://localhost:8000/storage/driver_photo_with_identity/fCQStm3o2CET88JmR4MKN75zsuQNKNy2lA5olR0Z.png",
+                    "log_card": "http://localhost:8000/storage/driver_log_card/AD20ePZ08U3CVi3FPEiMiMLfbCxbZx1NhegCanF3.png"
+                },
+                "performance_point": 18,
+                "active_orders": 0,
+                "is_global_task": true
+            }
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: Member without Team
+  
+  request: {
+    url: {{domain}}/api/v3/driver/registration/amend
+    method: POST
+    mode: multipartForm
+    body:multipart-form: {
+      vehicle_type_id: 1
+      transport_description: Avanzaz
+      transport_color: Blacks
+      license_plate: BP 1121 MS
+      profile_picture: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      identity_cardf_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      identity_cardb_file: @file(postman-cloud:///1efda25f-036c-40e0-b5c1-7cab0413db84)
+      team_role: member
+      team_id: 2
+    }
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Date: Tue, 04 Mar 2025 06:40:41 GMT
+      Date: Tue, 04 Mar 2025 06:40:41 GMT
+      Connection: close
+      X-Powered-By: PHP/8.1.17
+      Cache-Control: no-cache, private
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      X-Clockwork-Id: 1741070439-2786-1275974385
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=2522.7320194244; desc="Application", db; dur=206.47; desc="Database", timeline-event-0; dur=1592.6949977875; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221741070439-2786-1275974385%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%22c097f212%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Tue, 04 Mar 2025 06:41:41 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Your account data has been updated. Please wait while we verify your account data.",
+            "data": {
+                "id": 255,
+                "name": "Kennedy Wang",
+                "email": "kennedy.viagoo@gmail.com",
+                "status": "WAIT_APPROVAL",
+                "phone_number": "+6581239855",
+                "phone_country_code": "65",
+                "phone_country_number": "81239855",
+                "profile_pic": "http://localhost:8000/assets/drivers/1741070440_DRIVERS_Zi75AORakMSNrcKe0krvbgnueqvbSAV6IfQc3tXW.png",
+                "profile_pic_tmp": null,
+                "transport": {
+                    "vehicle_type": {
+                        "id": 1,
+                        "code": "MOTORCYCLE",
+                        "name": "Motorcycle",
+                        "width": 30,
+                        "length": 40,
+                        "height": 30,
+                        "weight": 8,
+                        "dropoff_limit": 2,
+                        "max_quantity": 1,
+                        "fa_icon": "two_wheeler",
+                        "icon_path": "http://localhost:8000/assets\\images\\vehicles\\motorcycle.png"
+                    },
+                    "transport_description": "Avanzaz",
+                    "license_plate": "BP 1121 MS",
+                    "transport_color": "Blacks"
+                },
+                "team": {
+                    "id": 2,
+                    "name": "Team C",
+                    "role": "MEMBER",
+                    "status": "ACTIVE",
+                    "business_status": "ACTIVE"
+                },
+                "wallet": {
+                    "amount": 0,
+                    "currency": {
+                        "id": 1,
+                        "code": "SGD",
+                        "name": "Singapore Dollar",
+                        "symbol": "S$",
+                        "decimal_point": 2,
+                        "locale": "zh-SG"
+                    }
+                },
+                "bank_account": {
+                    "bank": null,
+                    "bank_account_number": "",
+                    "bank_account_name": ""
+                },
+                "identity_file": {
+                    "identity_cardf_file": "http://localhost:8000/storage/driver_identity_front/VlisfjKGmOGswnVfjTyZRbzgKpRYhdrewpzJYBht.png",
+                    "identity_cardb_file": "http://localhost:8000/storage/driver_identity_back/Wmeh2Pg0Uk5cZa633R4cDSE2csEHfQ8QXneekglW.png",
+                    "photo_with_identity_file": "http://localhost:8000/storage/driver_photo_with_identity/fCQStm3o2CET88JmR4MKN75zsuQNKNy2lA5olR0Z.png",
+                    "log_card": "http://localhost:8000/storage/driver_log_card/AD20ePZ08U3CVi3FPEiMiMLfbCxbZx1NhegCanF3.png"
+                },
+                "performance_point": 18,
+                "active_orders": 0,
+                "is_global_task": true
+            }
+        }
+      '''
+    }
+  }
+}

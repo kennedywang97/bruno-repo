@@ -1,0 +1,70 @@
+meta {
+  name: Get Members
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{domain}}/api/v3/driver/team/{{teamId}}/member
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('teamId', 1);
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Get Members
+  
+  request: {
+    url: {{domain}}/api/v3/driver/team/{{teamId}}/member
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Date: Tue, 04 Feb 2025 03:03:07 GMT
+      Date: Tue, 04 Feb 2025 03:03:07 GMT
+      Connection: close
+      X-Powered-By: PHP/8.1.17
+      Cache-Control: no-cache, private
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      X-Clockwork-Id: 1738638186-8153-330008455
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=582.84306526184; desc="Application", db; dur=66.8; desc="Database", timeline-event-0; dur=159.68489646912; desc="Controller"
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "data": [
+                {
+                    "id": 246,
+                    "name": "Kennedy Wang",
+                    "email": "kennedy.wangtester@gmail.com",
+                    "status": "ACTIVE",
+                    "role": "OWNER"
+                }
+            ]
+        }
+      '''
+    }
+  }
+}

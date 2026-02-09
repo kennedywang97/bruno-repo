@@ -1,0 +1,36 @@
+meta {
+  name: Evidence Proof
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/spx/webhook/evidence-proofs
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "tracking_no": "SPXSG05520212998A",
+    "order_id": "67771106",
+    "tracking_code": "F980",
+    "customer_order_id": "ewq277",
+    "id": "",
+    "epod_list": [
+      "https://spx.uat.shopee.sg/downloads/2025/10/17/sg_1372_1760697565628_1_SPXSG05520212998A_photo1.jpg"
+    ],
+    "epop_list": [],
+    "epor_list": [],
+    "epooh_list": [],
+    "tracking_code_name": "Delivered",
+    "status": "Delivered",
+    "status_code_name": "4001",
+    "user_id": "158528548537783"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

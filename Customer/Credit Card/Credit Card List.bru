@@ -1,0 +1,19 @@
+meta {
+  name: Credit Card List
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/customer/credit-card
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of saved credit card in system's stripe.
+}

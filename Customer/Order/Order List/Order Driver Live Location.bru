@@ -1,0 +1,23 @@
+meta {
+  name: Order Driver Live Location
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/driver-location/{{unique_id}}
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('unique_id', 'imz835');
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of order's activity history.
+}

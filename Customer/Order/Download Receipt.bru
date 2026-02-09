@@ -1,0 +1,23 @@
+meta {
+  name: Download Receipt
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{domain}}/download/receipt/{{receiptID}}
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar("receiptID","DiBVFWQdlOUes5PdhcPWCS8sscuEW7IQtcPi2EVQKIFuAPzNXX");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Download order's payment receipt.
+}

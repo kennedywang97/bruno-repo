@@ -1,0 +1,19 @@
+meta {
+  name: Returned Task
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/dropoff/{{orderDropoffID}}/return
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Set order status as RETURNED and process driver performance point and wallet transactions if all dropoff is completed.
+}

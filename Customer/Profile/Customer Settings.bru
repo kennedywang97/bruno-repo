@@ -1,0 +1,19 @@
+meta {
+  name: Customer Settings
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{domain}}/api/v3/customer/profile/setting
+  body: formUrlEncoded
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve customer settings.
+}

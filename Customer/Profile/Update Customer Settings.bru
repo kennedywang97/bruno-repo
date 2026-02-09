@@ -1,0 +1,26 @@
+meta {
+  name: Update Customer Settings
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{domain}}/api/v3/customer/profile/setting
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  attach_waybill_picture: 1
+  receiver_sms: 1
+  hide_sender_detail: 1
+  use_order_reference: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update customer's settings.
+}

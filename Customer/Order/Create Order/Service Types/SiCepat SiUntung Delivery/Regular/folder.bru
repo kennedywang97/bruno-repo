@@ -1,0 +1,58 @@
+meta {
+  name: Regular
+  seq: 1
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  let body = {
+      //SCHEDULE & GOODS
+      "good_type_id":9, 
+  
+      //SENDER INFORMATION 
+      "sender_name":"Sender Name", //Optional in Calculate
+      "sender_contact":"+6280000000", //Optional in Calculate
+      "sender_instr":"Do This", 
+      "sender_province": "DKI Jakarta",
+      "sender_city":"Jakarta Pusat",
+      "sender_district": "Gambir",
+      "sender_postal_code":"10110",
+      "sender_address":"Sender Full Address", 
+      "sender_unit":"A1",
+  
+      //RECEIVER INFORMATION 
+      "receiver_name":"Receiver Name", //Optional in Calculate
+      "receiver_contact":"+6280000001", //Optional in Calculate
+      "receiver_instr":"Do That",
+      "receiver_province": "DKI Jakarta",
+      "receiver_city":"Jakarta Pusat",
+      "receiver_district": "Cempaka Putih",
+      "receiver_postal_code":"10510",
+      "receiver_address":"Receiver Address",
+      "receiver_unit":"2", 
+  
+      //PACKAGE INFORMATION & DROPOFF PACKAGES
+      "packages":[
+          {
+              "weight":2,
+              "width":20,
+              "length":20,
+              "height":5,
+              "quantity":1,
+              "ship_value":100000,
+              "item_desc":"Pakaian"
+          }, 
+      ],
+  
+      //PAYMENT & OTHERS
+      "payment_method":"SAVED_CC", //Get from Enum PaymentType
+      "promo_code":null,
+      "coupon_id":null,
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}

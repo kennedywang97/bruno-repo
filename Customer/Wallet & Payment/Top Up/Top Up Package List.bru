@@ -1,0 +1,28 @@
+meta {
+  name: Top Up Package List
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{domain}}/api/v3/customer/top-up/package?payment_method=
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  payment_method: 
+}
+
+headers {
+  Authorization: {{customer_token}}
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of top up packages based on payment method.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Check User Exist
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/otp/check-user
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  otp_transaction_id: 2ajYtPZg4reiMpj80ZteLDfOIsBpLPV3racxUU40Py7L9DxKZ6
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Provide OTP transaction to check if the OTP requestor is registered as user.
+  
+  If exists, display alert in registration process to inform user that account has existed.
+}

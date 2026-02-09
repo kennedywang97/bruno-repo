@@ -1,0 +1,39 @@
+meta {
+  name: Reschedule
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/reschedule
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var pickup_date = moment().add(1, 'days').format(("YYYY-MM-DD"));
+  var delivery_date = moment().add(2, 'days').format(("YYYY-MM-DD"));
+  
+  let body = {
+      "pickup_time": pickup_date + "T18:00:00+08:00",
+      "delivery_time": delivery_date + "T18:00:00+08:00",
+      //"req_pickup_time":"12", //Hours. Only for order with req_pickup_date not null (Using Request Pickup Addon)
+      "time_slot_id":1, 
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Reschedule order to different timeslot.
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Retrieve Intent
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/api/v3/customer/grabpay/intent/{{intent_id}}
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  description: Topup Wallet using PayNow
+  amount: 10
+}
+
+script:pre-request {
+  bru.setVar('intent_id', "pi_3MN9y6Jb5WkZGT23124266J4");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get coupon list.
+}

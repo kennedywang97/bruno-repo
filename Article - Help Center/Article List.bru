@@ -1,0 +1,25 @@
+meta {
+  name: Article List
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/article?keyword=&article_type_id=1&article_group_id=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  keyword: 
+  article_type_id: 1
+  article_group_id: 
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of articles.
+}

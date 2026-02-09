@@ -1,0 +1,19 @@
+meta {
+  name: Retrieve Favorite
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{domain}}/api/v3/customer/address-book/favorite
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of saved address book that will be used in inserting contact details in sender details.
+}

@@ -1,0 +1,148 @@
+meta {
+  name: Calculate International Delivery
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/international/calculate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  // CHECK COLLECTION FOLDER FOR SCRIPT
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Calculate Order Pricing.
+}
+
+example {
+  name: Calculate International Delivery
+  
+  request: {
+    url: {{domain}}/api/v3/customer/order/international/calculate
+    method: POST
+    mode: json
+    body:json: {
+      {{body}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Date: Fri, 08 Aug 2025 04:41:20 GMT
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Server: cloudflare
+      Vary: Authorization
+      Cache-Control: no-cache, private
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-Ratelimit-Limit: 1000
+      X-Ratelimit-Remaining: 998
+      Cf-Cache-Status: DYNAMIC
+      Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+      Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=E%2BctRcKuB%2FysMr3PUci%2F9BoGkAnw5sQ4ZVa1FXsLr8%2FeQSGeLHz%2BXWpqz1U28kY8qOFJrkZCbP2fy7d7rBuBt6cZRehGFBakPip9aFfaKcw%3D"}]}
+      Content-Encoding: br
+      CF-RAY: 96bc572ff9e4ce5d-SIN
+      alt-svc: h3=":443"; ma=86400
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Data tarif berhasil diambil!",
+            "data": [
+                {
+                    "price": 125.42,
+                    "total_price": 125.42,
+                    "original_price": 220.22,
+                    "discount_percentage": 0,
+                    "discount": 0,
+                    "driver_commission_base": 0,
+                    "charges": [
+                        {
+                            "type": "EXPRESS WORLDWIDE NONDOC"
+                        },
+                        {
+                            "type": "FUEL SURCHARGE"
+                        }
+                    ],
+                    "cutofftime": "2025-08-11T18:00:00",
+                    "pickup_time": "2025-08-11T18:00:00",
+                    "delivery_time": "2025-08-12T23:59:00",
+                    "currency": "SGD",
+                    "type": "P",
+                    "stripe_admin_fee": 0,
+                    "festive_surcharge": 0,
+                    "surcharges": [],
+                    "price_components": [
+                        {
+                            "code": "A001",
+                            "name": "Base Price",
+                            "type": "Addition",
+                            "amount": 220.22,
+                            "visible": true
+                        },
+                        {
+                            "code": "A004",
+                            "name": "Festive Surcharge",
+                            "type": "Addition",
+                            "amount": 0,
+                            "visible": true
+                        },
+                        {
+                            "code": "D002",
+                            "name": "Promo Code Discount",
+                            "type": "Deduction",
+                            "amount": 100,
+                            "visible": true,
+                            "percentage": 50
+                        },
+                        {
+                            "code": "D003",
+                            "name": "Coupon Discount",
+                            "type": "Deduction",
+                            "amount": 0,
+                            "visible": true
+                        },
+                        {
+                            "code": "A009",
+                            "name": "Platform Fee",
+                            "type": "Addition",
+                            "amount": 0.5,
+                            "visible": true
+                        },
+                        {
+                            "code": "A005",
+                            "name": "Admin Fee",
+                            "type": "Addition",
+                            "amount": 4.7,
+                            "visible": true
+                        }
+                    ]
+                }
+            ]
+        }
+      '''
+    }
+  }
+}

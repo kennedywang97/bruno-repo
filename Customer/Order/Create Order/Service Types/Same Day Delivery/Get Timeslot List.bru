@@ -1,0 +1,37 @@
+meta {
+  name: Get Timeslot List
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/same-day/timeslot
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var date = moment().add(1, 'days').format(("YYYY-MM-DD"));
+  
+  let body = {
+      "date": date, 
+      "available": true, //optional. include this field and set true if only display available timeslot
+      "service_type_id":3, //optional. include service type id to filter
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of timeslot for order's delivery type.
+}

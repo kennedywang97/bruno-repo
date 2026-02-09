@@ -1,0 +1,19 @@
+meta {
+  name: Task Detail
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve task details.
+}

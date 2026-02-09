@@ -1,0 +1,24 @@
+meta {
+  name: Performance History
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{domain}}/api/v3/driver/performance/history?page=1&paginate_count=2
+  body: multipartForm
+  auth: inherit
+}
+
+params:query {
+  page: 1
+  paginate_count: 2
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of driver's performance point histories and current point.
+}

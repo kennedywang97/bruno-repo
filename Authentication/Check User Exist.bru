@@ -1,0 +1,24 @@
+meta {
+  name: Check User Exist
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{domain}}/api/v3/check-user
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  email: {{customer_email}}
+  phone_number: 6285761844520
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Check if email / phone number is already registered in system.
+}

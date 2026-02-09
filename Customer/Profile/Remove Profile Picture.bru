@@ -1,0 +1,19 @@
+meta {
+  name: Remove Profile Picture
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{domain}}/api/v3/customer/profile/profile-picture
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Remove customer's profile picture.
+}

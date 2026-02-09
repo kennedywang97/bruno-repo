@@ -1,0 +1,36 @@
+meta {
+  name: Check Date Valid
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/international/validate-date
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var date = moment().add(0, 'days').format(("YYYY-MM-DD"));
+  
+  let body = {
+      "date": date, 
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Validate pickup date for holiday, quota limit, and service unavailability.
+}

@@ -1,0 +1,58 @@
+meta {
+  name: Calculate Vehicle by Package Copy 2
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/next-day-premium/calculate-vehicle
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  let body = {
+      "service_type_id": 1,
+      "packages": [
+          {
+              "sequence": 1, //For round trip, this is the first trip
+              "weight": 1,
+              "width": 45,
+              "length": 5,
+              "height": 5,
+              "quantity": 1,
+          },
+          {
+              "sequence": 1,
+              "weight": 5,
+              "width": 30,
+              "length": 30,
+              "height": 10,
+              "quantity": 1,
+          },
+          {
+              "sequence": 2, //For round trip, this is the second trip
+              "weight": 2,
+              "width": 10,
+              "length": 30,
+              "height": 10,
+              "quantity": 1,
+          }
+      ],
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Calculate list of selectable vehicle types based on package dimension & weight.
+}

@@ -1,0 +1,40 @@
+meta {
+  name: Purchase Top Up
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/customer/top-up
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  payment_method: BANK_TRANSFER
+  topup_package_id: 1
+  amount: 
+  image_path: 
+}
+
+script:pre-request {
+  let body = {
+      "payment_method": "SAVED_CC",
+      "topup_package_id": 1, //Retrieve from Topup Package List
+      "amount": null, //Custom amount input by Customer
+      "card_token": bru.getVar('card_token'), //Saved CC payment token
+      "stripe_token": null, //Credit Card payment token
+      "paynow_token": null //Paynow payment token
+  }
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Top up customer's wallet using topup packages or custom amount.
+}

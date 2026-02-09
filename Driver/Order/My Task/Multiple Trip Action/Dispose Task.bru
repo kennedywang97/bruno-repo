@@ -1,0 +1,19 @@
+meta {
+  name: Dispose Task
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/dropoff/{{orderDropoffID}}/dispose
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Set order status as DISPOSED and process driver performance point and wallet transactions if all dropoff is completed.
+}

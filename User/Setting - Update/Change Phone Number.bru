@@ -1,0 +1,24 @@
+meta {
+  name: Change Phone Number
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{domain}}/api/v3/user/change-phone-number
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  phone_number: +628111111111
+  otp_transaction_id: QJfs6FN5RNqdx7VqkAaiIfAJyuSrLH4E9tXirKAlOylutmiJ7G
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Change user account's phone number using OTP verification.
+}

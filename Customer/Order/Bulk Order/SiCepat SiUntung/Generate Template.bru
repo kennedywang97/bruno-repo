@@ -1,0 +1,19 @@
+meta {
+  name: Generate Template
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/customer/bulk-order/sicepat-siuntung/download-excel
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Download an excel template for SiCepat SiUntung Bulk Order.
+}

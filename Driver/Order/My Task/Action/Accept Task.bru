@@ -1,0 +1,27 @@
+meta {
+  name: Accept Task
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/accept
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "order_id":[
+          {{orderID}}
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Accept task from Global Task. Will be restricted based on driver's vehicle and current status / active orders.
+}

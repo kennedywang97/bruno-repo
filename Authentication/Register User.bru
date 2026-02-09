@@ -1,0 +1,30 @@
+meta {
+  name: Register User
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/register
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  name: User Name
+  email: user1@vialocity.com
+  phone_number: +62812345678
+  password: 12345678
+  country_id: 1
+  otp_transaction_id: eniOQxhJx82vrlkAOwBfZLeduLMirN1DvUmv1Gegm7hc1IytMV
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Register user using email / phone number with OTP number
+  
+  Provide OTP transaction token returned from OTP API upon submitting registration
+}

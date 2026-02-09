@@ -1,0 +1,29 @@
+meta {
+  name: Update
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{domain}}/api/v3/driver/favorite-sender/{{favoriteSenderID}}
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  sender_name: Kennedy
+  phone_number: +6285761844520
+  postal_code: 098585
+}
+
+script:pre-request {
+  bru.setVar("favoriteSenderID", "18");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update favorite sender details.
+}

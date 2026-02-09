@@ -1,0 +1,138 @@
+meta {
+  name: Store
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/customer/bulk-order/sicepat-siuntung
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var date = moment().add(1, "days").format(("YYYY-MM-DD"));
+  
+  let body = {
+      "delivery_type": "SICEPAT_SIUNTUNG_DELIVERY",
+      "payment_method":"SAVED_CC",
+      "stripe_token":"cus_HwheJ6kovGwRP",
+      "card_token":"card_1J3cvOGnz1g4jLzfmnStLd9h",
+      "total_price":32340,
+  
+      "orders":[
+          {
+              "total_price": 16170.1,
+              "pickup_time": date + "T10:00:00+07:00",
+              "delivery_time": date + "T20:00:00+07:00", 
+              "delivery_type": "SICEPAT_SAME_DAY_DELIVERY",
+              "service_type_id":10,
+              "good_type_id":6,
+  
+              "pickup_position":{
+                  "lng":"106.82490",
+                  "lat":"-6.162952240983151",
+              },
+              "sender_name":"Sender Name",
+              "sender_instr":"Sender Note",
+              "sender_contact_no":"+62857111111", 
+              "sender_province":"DKI Jakarta",
+              "sender_city":"Kota Administrasi Jakarta Pusat",
+              "sender_district":"Kebon Kelapa",
+              "sender_postal_code":"10120",
+              "sender_address":"Sender Test Full Address", 
+              "sender_unit":"A1",
+  
+              "dropoff_position":{
+                  "lng":"106.82597586799758",
+                  "lat":"-6.1839654406664755"
+              },
+              "receiver_name":"Receiver Name",
+              "receiver_instr":"Receiver Note",
+              "receiver_contact_no":"+62857222222", 
+              "receiver_province":"DKI Jakarta",
+              "receiver_city":"Kota Administrasi Jakarta Pusat",
+              "receiver_district":"Kebon Sirih",
+              "receiver_postal_code":"10340",
+              "receiver_address":"Receiver Test Full Address", 
+              "receiver_unit":"B2",
+  
+              "packages":[
+                  {
+                      "item_desc":"Tas",
+                      "weight":1,
+                      "width":40,
+                      "length":40,
+                      "height":17,
+                      "quantity":1,
+                      "ship_value":1
+                  },
+              ],
+          },
+          {
+              "total_price": 16170.1,
+              "pickup_time": date + "T10:00:00+07:00",
+              "delivery_time": date + "T20:00:00+07:00", 
+              "delivery_type": "SICEPAT_SAME_DAY_DELIVERY",
+              "service_type_id":10,
+              "good_type_id":6,
+  
+              "pickup_position":{
+                  "lng":"106.82490",
+                  "lat":"-6.162952240983151",
+              },
+              "sender_name":"Sender Name",
+              "sender_instr":"Sender Note",
+              "sender_contact_no":"+62857111111", 
+              "sender_province":"DKI Jakarta",
+              "sender_city":"Kota Administrasi Jakarta Pusat",
+              "sender_district":"Kebon Kelapa",
+              "sender_postal_code":"10120",
+              "sender_address":"Sender Test Full Address", 
+              "sender_unit":"A1",
+  
+              "dropoff_position":{
+                  "lng":"106.82597586799758",
+                  "lat":"-6.1839654406664755"
+              },
+              "receiver_name":"Receiver Name",
+              "receiver_instr":"Receiver Note",
+              "receiver_contact_no":"+62857222222", 
+              "receiver_province":"DKI Jakarta",
+              "receiver_city":"Kota Administrasi Jakarta Pusat",
+              "receiver_district":"Kebon Sirih",
+              "receiver_postal_code":"10340",
+              "receiver_address":"Receiver Test Full Address", 
+              "receiver_unit":"B2",
+  
+              "packages":[
+                  {
+                      "item_desc":"Tas",
+                      "weight":1,
+                      "width":40,
+                      "length":40,
+                      "height":17,
+                      "quantity":1,
+                      "ship_value":1
+                  },
+              ],
+          }
+      ],
+  };
+  
+  body = JSON.stringify(body);
+  bru.setEnvVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create SiCepat SiUntung Delivery in Bulks and create payment for all the orders.
+}

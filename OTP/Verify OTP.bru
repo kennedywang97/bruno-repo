@@ -1,0 +1,29 @@
+meta {
+  name: Verify OTP
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/otp/verify
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  otp: 173718
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  StartFragment
+  
+  Verify OTP using 6 digit code provided to email / phone number 
+  
+  Returns unique OTP transaction token that will be used in other API that requires OTP transaction token 
+  
+  EndFragment
+}

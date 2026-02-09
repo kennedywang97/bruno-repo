@@ -1,0 +1,19 @@
+meta {
+  name: Incentive List
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{domain}}/api/v3/driver/incentive
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of incentive that will be processed weekly to driver with accumulated performance point.
+}

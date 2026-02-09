@@ -1,0 +1,19 @@
+meta {
+  name: Store by Order
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{domain}}/api/v3/driver/task/{{orderID}}/favorite-sender
+  body: formUrlEncoded
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Add new favorite sender from order sender postal code and phone number.
+}

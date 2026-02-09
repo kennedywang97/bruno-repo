@@ -1,0 +1,28 @@
+meta {
+  name: Export Excel
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/export?start_date=2022-06-22&end_date=2022-08-22
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  start_date: 2022-06-22
+  end_date: 2022-08-22
+  ~status[]: ORDERED
+  ~status[]: CANCELLED
+  ~delivery_type[]: NEXT_DAY_DELIVERY
+  ~delivery_type[]: SAME_DAY_DELIVERY
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Export filtered order data as excel.
+}

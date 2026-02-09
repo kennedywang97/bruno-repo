@@ -1,0 +1,23 @@
+meta {
+  name: Driver Rankings
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{domain}}/api/v3/driver/ranking
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: {{driver_token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of driver with top rankings.
+}

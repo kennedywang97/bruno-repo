@@ -1,0 +1,41 @@
+meta {
+  name: Update Address Book
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{domain}}/api/v3/customer/address-book/{{addressBookID}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "name":"Contact Name",
+      "address":"1 STRAITS BOULEVARD SINGAPORE CHINESE CULTURAL CENTRE SINGAPORE 018906",
+      "contact_no":"+65812345678",
+      "unit":"A1",
+      "postal_code":"18906",
+      "province":null,
+      "city":null,
+      "district":null,
+      "subdistrict":null,
+      "position": {
+          "lat": 1.280,
+          "lng": 103.85
+      }    
+  }
+}
+
+script:pre-request {
+  bru.setVar("addressBookID",386);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update address book detail.
+}

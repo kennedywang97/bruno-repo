@@ -1,0 +1,70 @@
+meta {
+  name: Guest Get Team
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{domain}}/api/v3/driver/guest/team/{{teamId}}
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('teamId', 1);
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Guest Get Team
+  
+  request: {
+    url: {{domain}}/api/v3/driver/guest/team/{{teamId}}
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Date: Fri, 14 Feb 2025 01:25:37 GMT
+      Date: Fri, 14 Feb 2025 01:25:37 GMT
+      Connection: close
+      X-Powered-By: PHP/8.1.17
+      Cache-Control: no-cache, private
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      X-Clockwork-Id: 1739496336-0404-389558666
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=1217.6320552826; desc="Application", db; dur=563.42; desc="Database", timeline-event-0; dur=716.89105033875; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221739496336-0404-389558666%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%229c91cf4c%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Fri, 14 Feb 2025 01:26:37 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Team successfully retrieved!",
+            "data": {
+                "id": 1,
+                "name": "Viagoo Team",
+                "status": "ACTIVE",
+                "owner_name": "Darvinnnb Huanggg"
+            }
+        }
+      '''
+    }
+  }
+}

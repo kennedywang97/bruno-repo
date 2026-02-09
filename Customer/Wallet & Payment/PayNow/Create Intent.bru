@@ -1,0 +1,24 @@
+meta {
+  name: Create Intent
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/customer/paynow/intent
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  description: Topup Wallet using PayNow
+  amount: 10
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get coupon list.
+}

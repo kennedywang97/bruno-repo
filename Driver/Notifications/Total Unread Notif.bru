@@ -1,0 +1,19 @@
+meta {
+  name: Total Unread Notif
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/driver/total-unread-notifications
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get count of unread notifications.
+}

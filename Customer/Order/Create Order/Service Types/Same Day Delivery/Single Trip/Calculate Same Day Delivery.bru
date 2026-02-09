@@ -1,0 +1,363 @@
+meta {
+  name: Calculate Same Day Delivery
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/same-day/calculate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  // CHECK COLLECTION FOLDER FOR SCRIPT
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Calculate Order Pricing.
+}
+
+example {
+  name: Calculate Same Day Delivery
+  
+  request: {
+    url: {{domain}}/api/v3/customer/order/same-day/calculate
+    method: POST
+    mode: json
+    body:json: {
+      {
+          "pickup_time": "2025-08-01T20:00:00+08:00",
+          "delivery_time": "2025-08-01T22:00:00+08:00",
+          "service_type_id": 3,
+          "good_type_id": 1,
+          "vehicle_type_id": 3,
+          "pickup_position": {
+              "lng": 103.8484398,
+              "lat": 1.36953
+          },
+          "sender_name": "Sender Name",
+          "sender_contact": "+6580000000",
+          "sender_instr": "Do This",
+          "sender_postal_code": "25612",
+          "sender_address": "Sender Address",
+          "sender_unit": "1",
+          "dropoff_position": {
+              "lng": 103.8168021,
+              "lat": 1.2554523
+          },
+          "receiver_name": "Receiver Name",
+          "receiver_contact": "+6580000001",
+          "receiver_instr": "Do That",
+          "receiver_postal_code": "35613",
+          "receiver_address": "Receiver Address",
+          "receiver_unit": "2",
+          "addon_requests": [
+              {
+                  "id": 13,
+                  "amount": 1
+              }
+          ],
+          "packages": [
+              {
+                  "good_type_id": 1,
+                  "sequence": 1,
+                  "weight": 1,
+                  "width": 5,
+                  "length": 5,
+                  "height": 5,
+                  "quantity": 2,
+                  "ship_value": 1
+              },
+              {
+                  "good_type_id": 5,
+                  "sequence": 1,
+                  "weight": 5,
+                  "width": 30,
+                  "length": 30,
+                  "height": 30,
+                  "quantity": 2,
+                  "ship_value": 1
+              }
+          ],
+          "payment_method": "CREDIT_CARD",
+          "promo_code": null,
+          "coupon_id": null
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Date: Fri, 01 Aug 2025 07:05:34 GMT
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Server: cloudflare
+      Vary: Authorization
+      Cache-Control: no-cache, private
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-Ratelimit-Limit: 1000
+      X-Ratelimit-Remaining: 999
+      Cf-Cache-Status: DYNAMIC
+      Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+      Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=GbgdRAFspsYLiLne7rpy8aU6toGPW9nfJf4yTL5fq%2BMt5%2Bi2yEgdHAzNLLq4t5020BE2CLtt7nawCEz6EkWP6HSXo%2BCLs%2FbeTH99MLB7wCs%3D"}]}
+      Content-Encoding: br
+      CF-RAY: 96837cdf2818fcf3-SIN
+      alt-svc: h3=":443"; ma=86400
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Data tarif berhasil diambil!",
+            "data": {
+                "total_price": 44.39,
+                "base_price": 44.39,
+                "price": 44.39,
+                "price_components": [
+                    {
+                        "code": "A001",
+                        "name": "Base Price",
+                        "type": "Addition",
+                        "amount": 30,
+                        "visible": true
+                    },
+                    {
+                        "code": "A007",
+                        "name": "Distance Price",
+                        "type": "Addition",
+                        "amount": 5.85,
+                        "visible": true,
+                        "distance": 13.16
+                    },
+                    {
+                        "code": "A002",
+                        "name": "Zonal Surcharge",
+                        "type": "Addition",
+                        "amount": 5,
+                        "visible": true
+                    },
+                    {
+                        "code": "A003",
+                        "name": "Addon Price",
+                        "type": "Addition",
+                        "amount": 0,
+                        "visible": true,
+                        "details": [
+                            {
+                                "id": 13,
+                                "name": "Driver Tip",
+                                "price": "0.00"
+                            }
+                        ]
+                    },
+                    {
+                        "code": "A004",
+                        "name": "Festive Surcharge",
+                        "type": "Addition",
+                        "amount": 0,
+                        "visible": true
+                    },
+                    {
+                        "code": "D002",
+                        "name": "Promo Code Discount",
+                        "type": "Deduction",
+                        "amount": 0,
+                        "visible": true,
+                        "percentage": 0
+                    },
+                    {
+                        "code": "D003",
+                        "name": "Coupon Discount",
+                        "type": "Deduction",
+                        "amount": 0,
+                        "visible": true
+                    },
+                    {
+                        "code": "D004",
+                        "name": "Membership Discount",
+                        "type": "Deduction",
+                        "amount": 0,
+                        "visible": true,
+                        "percentage": 0
+                    },
+                    {
+                        "code": "A008",
+                        "name": "Driver Tip",
+                        "type": "Addition",
+                        "amount": 1,
+                        "visible": true
+                    },
+                    {
+                        "code": "A009",
+                        "name": "Platform Fee",
+                        "type": "Addition",
+                        "amount": 0.5,
+                        "visible": true
+                    },
+                    {
+                        "code": "A005",
+                        "name": "Admin Fee",
+                        "type": "Addition",
+                        "amount": 2.04,
+                        "visible": true
+                    }
+                ],
+                "currency": {
+                    "id": 1,
+                    "code": "SGD",
+                    "name": "Singapore Dollar",
+                    "symbol": "S$",
+                    "decimal_point": 2
+                },
+                "good_size": {
+                    "id": 44,
+                    "name": "Multiple Package",
+                    "length": 0,
+                    "width": 0,
+                    "height": 0,
+                    "desc": "Multiple Package",
+                    "weight": 0,
+                    "dimensions": 0,
+                    "price": 0,
+                    "country_id": 1,
+                    "delivery_type": 1,
+                    "is_others": 1,
+                    "is_multiple": 1,
+                    "state_from": null,
+                    "state_to": null,
+                    "add_price": null,
+                    "created_at": null,
+                    "updated_at": null,
+                    "deleted_at": null
+                },
+                "good_size_name": "Multiple Package",
+                "package_details": [
+                    {
+                        "good_size": {
+                            "id": 1,
+                            "name": "Small",
+                            "length": 40,
+                            "width": 30,
+                            "height": 20,
+                            "desc": "0-5kg Up to 90cm L+W+H",
+                            "weight": 5,
+                            "dimensions": 90,
+                            "price": 8,
+                            "country_id": 1,
+                            "delivery_type": 1,
+                            "is_others": 0,
+                            "is_multiple": 0,
+                            "state_from": null,
+                            "state_to": null,
+                            "add_price": null,
+                            "created_at": null,
+                            "updated_at": "2021-11-05T10:34:55.000000Z",
+                            "deleted_at": null
+                        },
+                        "good_type": {
+                            "id": 1,
+                            "fa_icon": "shopping_basket",
+                            "name": "Parcel",
+                            "is_mobile": 1,
+                            "country_id": 1,
+                            "created_at": null,
+                            "updated_at": "2023-03-22T01:12:40.000000Z",
+                            "deleted_at": null
+                        },
+                        "quantity": 2,
+                        "weight": 0,
+                        "sequence": null,
+                        "good_size_name": "Small",
+                        "good_type_name": "Parcel"
+                    },
+                    {
+                        "good_size": {
+                            "id": 2,
+                            "name": "Medium",
+                            "length": 45,
+                            "width": 40,
+                            "height": 35,
+                            "desc": "5-10kg Up to 120cm L+W+H",
+                            "weight": 10,
+                            "dimensions": 120,
+                            "price": 11,
+                            "country_id": 1,
+                            "delivery_type": 1,
+                            "is_others": 0,
+                            "is_multiple": 0,
+                            "state_from": null,
+                            "state_to": null,
+                            "add_price": null,
+                            "created_at": null,
+                            "updated_at": "2021-03-05T01:46:36.000000Z",
+                            "deleted_at": null
+                        },
+                        "good_type": {
+                            "id": 1,
+                            "fa_icon": "shopping_basket",
+                            "name": "Parcel",
+                            "is_mobile": 1,
+                            "country_id": 1,
+                            "created_at": null,
+                            "updated_at": "2023-03-22T01:12:40.000000Z",
+                            "deleted_at": null
+                        },
+                        "quantity": 2,
+                        "weight": 0,
+                        "sequence": null,
+                        "good_size_name": "Medium",
+                        "good_type_name": "Parcel"
+                    }
+                ],
+                "dropoffs": [],
+                "addon_details": [
+                    {
+                        "id": 13,
+                        "name": "Driver Tip",
+                        "price": "0.00"
+                    }
+                ],
+                "vehicle_type": {
+                    "id": 3,
+                    "code": "MINIVAN",
+                    "name": "1.7m Van",
+                    "customer_name": "1.7m Van",
+                    "transport_type": "Van",
+                    "level": 2,
+                    "fa_icon": "airport_shuttle",
+                    "icon_path": "assets\\images\\vehicles\\minivan.png",
+                    "length": 160,
+                    "width": 120,
+                    "height": 100,
+                    "weight": 350,
+                    "is_on_demand": true,
+                    "dropoff_limit": 10,
+                    "max_quantity": 999,
+                    "deleted_at": null,
+                    "created_at": null,
+                    "updated_at": "2021-09-27T06:02:04.000000Z"
+                }
+            }
+        }
+      '''
+    }
+  }
+}

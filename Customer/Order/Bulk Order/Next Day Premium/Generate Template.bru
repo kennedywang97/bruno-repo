@@ -1,0 +1,23 @@
+meta {
+  name: Generate Template
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/customer/bulk-order/next-day-premium/download-excel
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  StartFragment
+  
+  Download an excel template for Next Day Premium Bulk Order.
+  
+  EndFragmen
+}

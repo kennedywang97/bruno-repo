@@ -1,0 +1,23 @@
+meta {
+  name: Delete Account
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{domain}}/api/v3/driver/delete-account
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  delete_reason: This is temporary. I'll be back
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Delete Vialocity Driver Account
+}

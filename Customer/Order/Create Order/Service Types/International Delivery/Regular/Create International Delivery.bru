@@ -1,0 +1,96 @@
+meta {
+  name: Create International Delivery
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/international
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var create_new_invoice = true;
+  
+  let additional = {   
+      "create_new_invoice":create_new_invoice,
+      "ship_curr": "SGD",
+      "shipment_purpose":"COMMERCIAL_INVOICE", 
+      "shipment_content":"Commodities Good",
+      "declare_value":20,  //For non-document
+  
+      "payment_method":"POST_PAID", //Get from Enum PaymentType
+      "stripe_token":null,
+      "card_token":bru.getVar('card_token'),
+  };
+  
+  let create_invoice_param = {  
+      "invoice_item_list":[
+          {
+              "desc":"Test",
+              "quantity":"1",
+              "unit":"KG",
+              "value":"1",
+              "net_weight":"2",
+              "gross_weight":"3"
+          },
+          {
+              "desc":"Test2",
+              "quantity":"2",
+              "unit":"KG",
+              "value":"2",
+              "net_weight":"3",
+              "gross_weight":"4"
+          }
+      ],
+      "sender_email":"test@viamove.co",
+      "invoice_date":"2021-05-03",
+      "invoice_number":"DN2001",
+      "invoice_sign_title":"Mr",
+      "invoice_sign_name":"Test",
+      "invoice_payment_terms":"30 days upon received",
+      "other_charges":[
+          {
+              "caption":"Cap1",
+              "value":"1"
+          },
+          {
+              "caption":"Cap2",
+              "value":"2"
+          },
+          {
+              "caption":"Cap3",
+              "value":"3"
+          }
+      ], 
+  
+  };
+  
+  let body = {
+      ...JSON.parse(bru.getVar('body')),
+      ...additional
+  };
+  
+  if(create_new_invoice){
+      body = {
+          ...body,
+          ...create_invoice_param
+      }
+  } 
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create International Order.
+}

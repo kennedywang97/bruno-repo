@@ -1,0 +1,23 @@
+meta {
+  name: Search Address
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/address/search?keyword=Harbour
+  body: formUrlEncoded
+  auth: none
+}
+
+params:query {
+  keyword: Harbour
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Search address that will be displayed in autocomplete.
+}

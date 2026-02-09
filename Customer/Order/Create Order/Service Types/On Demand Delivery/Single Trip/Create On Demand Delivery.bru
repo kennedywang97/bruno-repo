@@ -1,0 +1,44 @@
+meta {
+  name: Create On Demand Delivery
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/on-demand
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var date = moment().add(1, 'days').format(("YYYY-MM-DD"));
+  
+  let overwrite = { 
+      //SCHEDULE & VEHICLE
+      // "pickup_time": date + "T16:00:00+08:00", //Include to set as scheduled
+      "payment_method":"WALLET", //Get from Enum PaymentType
+      "stripe_token":null,
+      "card_token":bru.getVar('card_token'),
+  };
+  
+  let body = {
+      ...JSON.parse(bru.getVar('body')),
+      ...overwrite
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create On Demand Order.
+}

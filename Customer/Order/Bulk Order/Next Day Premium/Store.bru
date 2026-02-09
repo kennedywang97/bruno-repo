@@ -1,0 +1,172 @@
+meta {
+  name: Store
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{domain}}/api/v3/customer/bulk-order/next-day-premium
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var pickup_date = moment().add(3, "days").format(("YYYY-MM-DD"));
+  var delivery_date = moment().add(4, "days").format(("YYYY-MM-DD"));
+  
+  let body = {
+      "delivery_type": "NEXT_DAY_PREMIUM_DELIVERY",
+      "country_id":1,
+  
+      "orders":[
+          {
+              "pickup_time": pickup_date + " 18:00+08:00",
+              "delivery_time": delivery_date + " 18:00:00+08:00", 
+              "good_type_id":5,
+              //"good_size_id":6,
+              //"time_slot_id":33,
+  
+              "pickup_position":{
+                  "lng":101,
+                  "lat":3
+              },
+              "pickup_loc":"Test Pckup Loc",
+              "sender_name":"Sender Name",
+              "sender_instr":"Cars",
+              "sender_contact_no":"0857613214",
+              "sender_country":"ID",
+              "sender_city":"Batam",
+              "sender_postal_code":"25612",
+              "sender_address":"Sender Address",
+              "sender_add_address":"Sender Add Address",
+              "sender_unit":"1",
+  
+              "dropoff_position":{
+                  "lng":102,
+                  "lat":4
+              },
+              "dropoff_loc":"Test Dropoff Loc",
+              "receiver_name":"Receiver Name",
+              "receiver_instr":"Do That",
+              "receiver_contact_no":"0857613213",
+              "receiver_country":"ID",
+              "receiver_city":"Batam",
+              "receiver_postal_code":"25613",
+              "receiver_address":"Receiver Address",
+              "receiver_add_address":"Receiver Add Address",
+              "receiver_unit":"2",
+              "packages":[
+                  {
+                      "weight":1,
+                      "width":5,
+                      "length":5,
+                      "height":5,
+                      "quantity":1,
+                      "ship_value":0
+                  }
+              ],
+  
+              //"total_weight":6.4,
+              //"price":6,
+              //"addon_price":13,
+              //"discount":0,
+              //"surcharge":0,
+              //"membership_disc":0,
+              "total_price":8,
+              
+              "is_fragile":1,
+              "is_hide_sender":0,
+              "is_saved_sender":0,
+              "is_saved_receiver":0
+          },
+          {
+              "pickup_time": pickup_date + " 18:00+08:00",
+              "delivery_time": delivery_date + " 18:00:00+08:00", 
+              "good_type_id":5,
+              //"good_size_id":6,
+              //"time_slot_id":33,
+  
+              "pickup_position":{
+                  "lng":101,
+                  "lat":3
+              },
+              "pickup_loc":"Test Pckup Loc",
+              "sender_name":"Sender Name",
+              "sender_instr":"Do This",
+              "sender_contact_no":"0857613214",
+              "sender_country":"ID",
+              "sender_city":"Batam",
+              "sender_postal_code":"25612",
+              "sender_address":"Sender Address",
+              "sender_add_address":"Sender Add Address",
+              "sender_unit":"1",
+              
+              "dropoff_position":{
+                  "lng":102,
+                  "lat":4
+              },
+              "dropoff_loc":"Test Dropoff Loc",
+              "receiver_name":"Receiver Name",
+              "receiver_instr":"Do That",
+              "receiver_contact_no":"0857613213",
+              "receiver_country":"ID",
+              "receiver_city":"Batam",
+              "receiver_postal_code":"25613",
+              "receiver_address":"Receiver Address",
+              "receiver_add_address":"Receiver Add Address",
+              "receiver_unit":"2", 
+  
+              "packages":[
+                  {
+                      "weight":1,
+                      "width":5,
+                      "length":5,
+                      "height":5,
+                      "quantity":1,
+                      "ship_value":0
+                  }
+              ],
+  
+              //"total_weight":6.4,
+              //"price":6,
+              //"addon_price":13,
+              //"discount":0,
+              //"surcharge":0,
+              //"membership_disc":0,
+              "total_price":8,
+              
+              "is_fragile":1,
+              "is_hide_sender":0,
+              "is_saved_sender":0,
+              "is_saved_receiver":0
+          }
+      ],
+  
+      "currency_id":1,
+      "payment_method":"POST_PAID",
+      "stripe_token":null,
+      // "card_token":"card_1J3cvOGnz1g4jLzfmnStLd9h",
+      // "promo_code":"PROMOCODEDEVPERCENTAGE",
+      // "total_price":16
+  };
+  
+  body = JSON.stringify(body);
+  bru.setEnvVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  StartFragment
+  
+  Create Next Day Premium Delivery in Bulks and create payment for all the orders.
+  
+  EndFragmen
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Config
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{domain}}/api/v3/driver/task/config
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get setting for on demand order to check if driver is currently near receiver location.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Order History / Tracking
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/history
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of order's activity history.
+}

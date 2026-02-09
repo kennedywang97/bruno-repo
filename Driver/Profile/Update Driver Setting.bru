@@ -1,0 +1,23 @@
+meta {
+  name: Update Driver Setting
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{domain}}/api/v3/driver/profile/setting
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  enable_global_task_notif: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Update customer's settings.
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Point Type
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/driver/point-type
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of point types that are used to assign performance point.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: City & Postal List
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{domain}}/api/city-postal?country_code=MY
+  body: none
+  auth: inherit
+}
+
+params:query {
+  country_code: MY
+  ~zip_code: 018950
+  ~city: SINGAPORE
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of cities and postal code for International Delivery. Get the selected country code from Full Country List API.
+}

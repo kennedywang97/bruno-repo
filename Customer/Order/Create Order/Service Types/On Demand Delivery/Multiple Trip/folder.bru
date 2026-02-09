@@ -1,0 +1,76 @@
+meta {
+  name: Multiple Trip
+  seq: 2
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var date = moment().add(1, 'days').format(("YYYY-MM-DD"));
+  
+  let body = {
+      //SCHEDULE & VEHICLE
+      "pickup_time": date + "T16:00:00+08:00", //Include to set as scheduled
+      "vehicle_type_id": 3,
+  
+      "pickup_position": {
+          "lng": 103.6768,
+          "lat": 1.2760
+      },
+      "sender_address": "500 UPPER JURONG ROAD SAFTI MILITARY INSTITUTE SINGAPORE 638364",
+      "sender_name": "Sender Name", //Optional in Calculate
+      "sender_contact": "+6580000000", //Optional in Calculate
+      "sender_instr": "Do This",  
+      "sender_postal_code": "018935",
+      "sender_unit": "#5",
+  
+      "dropoffs": [
+          {
+              "sequence": 1,
+              "receiver_name": "Receiver Name 1", //Optional in Calculate
+              "receiver_contact": "+6580000001", //Optional in Calculate
+              "receiver_instr": "Do That 1",  
+              "receiver_postal_code": "25613",
+              "receiver_address": "301 TANAH MERAH COAST ROAD CHANGI AIR BASE (EAST) SINGAPORE 498819",
+              "receiver_unit": "311",
+              "dropoff_position": {
+                  "lng": 103.8222,
+                  "lat": 1.2644
+              }
+          },
+          {
+              "sequence": 2, //For multiple dropoff
+              "receiver_name": "Receiver Name 2",  //Optional in Calculate
+              "receiver_contact": "+6580000002",  //Optional in Calculate
+              "receiver_instr": "Do That 2", 
+              "receiver_postal_code": "25613",
+              "receiver_address": "302 TANAH MERAH COAST ROAD CHANGI AIR BASE (EAST) SINGAPORE 498819",
+              "receiver_unit": "311",
+              "dropoff_position": {
+                  "lng": 103.8222,
+                  "lat": 1.2644
+              }
+          }
+      ],
+  
+      "addon_requests": [
+          {
+              "id":8 //Moving Service 1 Driver
+          } 
+          /*{
+              "id":9 //Moving Service 2 Driver
+          },*/ 
+      ],
+  
+      //PAYMENT & OTHERS
+      "payment_method":"SAVED_CC", //Get from Enum PaymentType
+      "promo_code": null,
+      "coupon_id": null, 
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}

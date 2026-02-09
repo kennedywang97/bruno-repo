@@ -1,0 +1,19 @@
+meta {
+  name: Payment Type Enum
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{domain}}/api/v3/customer/payment/transaction-type
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of payment type to be used as filter in payment transactions.
+}

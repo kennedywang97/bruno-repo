@@ -1,0 +1,23 @@
+meta {
+  name: SiCepat Location
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/sicepat-location
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~keyword: 13130
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of SiCepat location using keyword or specific field name.
+}

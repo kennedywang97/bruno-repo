@@ -1,0 +1,19 @@
+meta {
+  name: Driver Profile
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{domain}}/api/v3/driver/profile
+  body: multipartForm
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve driver's account / profile information.
+}

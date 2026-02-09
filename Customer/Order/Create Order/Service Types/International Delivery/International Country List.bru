@@ -1,0 +1,23 @@
+meta {
+  name: International Country List
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/all-country?keyword=Singapore
+  body: none
+  auth: inherit
+}
+
+params:query {
+  keyword: Singapore
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of all countries for International Delivery.
+}

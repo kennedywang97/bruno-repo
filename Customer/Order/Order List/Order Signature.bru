@@ -1,0 +1,19 @@
+meta {
+  name: Order Signature
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{domain}}/api/v3/customer/order/{{orderID}}/signature
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve order's signature name and base64 format image.
+}

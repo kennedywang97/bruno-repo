@@ -1,0 +1,172 @@
+meta {
+  name: Get Timeslot List
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{domain}}/api/v3/customer/order/project-based/timeslot
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {{body}}
+}
+
+script:pre-request {
+  var moment = require('moment');
+  var date = moment().add(7, 'days').format(("YYYY-MM-DD"));
+  
+  let body = {
+      "date": date,  
+  };
+  
+  body = JSON.stringify(body);
+  bru.setVar('body', body);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of timeslot for order's delivery type.
+}
+
+example {
+  name: Get Timeslot List
+  
+  request: {
+    url: {{domain}}/api/v3/customer/order/project-based/timeslot
+    method: POST
+    mode: json
+    body:json: {
+      {{body}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Host: localhost:8000
+      Connection: close
+      X-Powered-By: PHP/8.2.12
+      Cache-Control: no-cache, private
+      Date: Fri, 25 Jul 2025 04:17:26 GMT
+      Content-Type: application/json
+      Access-Control-Allow-Headers: Origin, Content-Type, Content-Range, Content-Disposition, Content-Description, X-Auth-Token
+      Access-Control-Allow-Origin: *
+      X-RateLimit-Limit: 1000
+      X-RateLimit-Remaining: 999
+      X-Clockwork-Id: 1753417046-1776-2098548846
+      X-Clockwork-Version: 5.1.12
+      Server-Timing: app; dur=829.47182655334; desc="Application", db; dur=61.58; desc="Database", timeline-event-0; dur=249.79710578918; desc="Controller"
+      Set-Cookie: x-clockwork=%7B%22requestId%22%3A%221753417046-1776-2098548846%22%2C%22version%22%3A%225.1.12%22%2C%22path%22%3A%22%5C%2F__clockwork%5C%2F%22%2C%22webPath%22%3A%22%5C%2Fclockwork%5C%2Fapp%22%2C%22token%22%3A%22d75372eb%22%2C%22metrics%22%3Atrue%2C%22toolbar%22%3Atrue%7D; expires=Fri, 25 Jul 2025 04:18:26 GMT; Max-Age=60; path=/; samesite=lax
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status_code": 200,
+            "message": "Time slot successfully retrieved!",
+            "data": [
+                {
+                    "id": 49,
+                    "delivery_start": "2025-08-01T08:00:00+08:00",
+                    "delivery_end": "2025-08-01T16:00:00+08:00",
+                    "time_start": "08:00:00",
+                    "time_end": "16:00:00",
+                    "name": "08:00am - 04:00pm",
+                    "desc": "0700hrs",
+                    "service_type_id": 14,
+                    "service_type": "Project Based Delivery"
+                },
+                {
+                    "id": 54,
+                    "delivery_start": "2025-08-01T09:00:00+08:00",
+                    "delivery_end": "2025-08-01T17:00:00+08:00",
+                    "time_start": "09:00:00",
+                    "time_end": "17:00:00",
+                    "name": "09:00am - 05:00pm",
+                    "desc": "0800hrs",
+                    "service_type_id": 14,
+                    "service_type": "Project Based Delivery"
+                },
+                {
+                    "id": 50,
+                    "delivery_start": "2025-08-01T10:00:00+08:00",
+                    "delivery_end": "2025-08-01T18:00:00+08:00",
+                    "time_start": "10:00:00",
+                    "time_end": "18:00:00",
+                    "name": "10:00am - 18:00pm",
+                    "desc": "0900hrs",
+                    "service_type_id": 14,
+                    "service_type": "Project Based Delivery"
+                },
+                {
+                    "id": 55,
+                    "delivery_start": "2025-08-01T11:00:00+08:00",
+                    "delivery_end": "2025-08-01T19:00:00+08:00",
+                    "time_start": "11:00:00",
+                    "time_end": "19:00:00",
+                    "name": "11:00am - 07:00pm",
+                    "desc": "1000hrs",
+                    "service_type_id": 14,
+                    "service_type": "Project Based Delivery"
+                },
+                {
+                    "id": 51,
+                    "delivery_start": "2025-08-01T12:00:00+08:00",
+                    "delivery_end": "2025-08-01T20:00:00+08:00",
+                    "time_start": "12:00:00",
+                    "time_end": "20:00:00",
+                    "name": "12:00pm - 08:00pm",
+                    "desc": "1100hrs",
+                    "service_type_id": 14,
+                    "service_type": "Project Based Delivery"
+                },
+                {
+                    "id": 56,
+                    "delivery_start": "2025-08-01T13:00:00+08:00",
+                    "delivery_end": "2025-08-01T21:00:00+08:00",
+                    "time_start": "13:00:00",
+                    "time_end": "21:00:00",
+                    "name": "01:00pm - 09:00pm",
+                    "desc": "1200hrs",
+                    "service_type_id": 14,
+                    "service_type": "Project Based Delivery"
+                },
+                {
+                    "id": 52,
+                    "delivery_start": "2025-08-01T14:00:00+08:00",
+                    "delivery_end": "2025-08-01T22:00:00+08:00",
+                    "time_start": "14:00:00",
+                    "time_end": "22:00:00",
+                    "name": "02:00pm - 10:00pm",
+                    "desc": "1300hrs",
+                    "service_type_id": 14,
+                    "service_type": "Project Based Delivery"
+                },
+                {
+                    "id": 53,
+                    "delivery_start": "2025-08-01T16:00:00+08:00",
+                    "delivery_end": "2025-08-01T00:00:00+08:00",
+                    "time_start": "16:00:00",
+                    "time_end": "00:00:00",
+                    "name": "04:00pm - 12:00am",
+                    "desc": "1500hrs",
+                    "service_type_id": 14,
+                    "service_type": "Project Based Delivery"
+                }
+            ]
+        }
+      '''
+    }
+  }
+}

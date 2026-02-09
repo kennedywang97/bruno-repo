@@ -1,0 +1,38 @@
+meta {
+  name: Task List
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/v3/driver/task
+  body: json
+  auth: inherit
+}
+
+script:pre-request {
+  let param = {
+      "page": 1,
+      "paginate_count": 10,
+      "start_date": "2023-05-25",
+      "end_date": "2023-07-27",
+      "pickup_zone": null,
+      "dropoff_zone": null,
+      "pickup_postal_area": null,
+      "dropoff_postal_area": null,
+      //"status[0]": "CANCELLED", //Order Status
+      //"status[1]": "CANCELLED", //Order Status
+  };
+  
+  Object.keys(param).forEach(function(key) {  
+      req.getUrl().query.add({key: key, value: param[key]})
+  })
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get list of driver's task that has been assigned.
+}

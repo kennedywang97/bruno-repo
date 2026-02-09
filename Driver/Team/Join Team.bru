@@ -1,0 +1,19 @@
+meta {
+  name: Join Team
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{domain}}/api/v3/driver/team/{{teamId}}/member/join
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  bru.setVar('teamId', 2);
+}
+
+settings {
+  encodeUrl: true
+}

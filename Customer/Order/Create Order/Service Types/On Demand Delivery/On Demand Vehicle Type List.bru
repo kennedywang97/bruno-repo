@@ -1,0 +1,19 @@
+meta {
+  name: On Demand Vehicle Type List
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{domain}}/api/vehicle-type/on-demand/list
+  body: formUrlEncoded
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Retrieve list of vehicle type that are available for Lalamove's On Demand Order.
+}
